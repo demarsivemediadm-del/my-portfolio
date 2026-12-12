@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Colour Match LUT tool for DaVinci Resolve | Demarsive Media</title>
-<meta name="description" content="Match your footage to the colours of any photo and download a free .cube LUT for DaVinci Resolve, Premiere Pro and CapCut. Runs in your browser. Nothing is uploaded.">
+<meta name="description" content="Match your footage to the colours of any photo and download a free .cube LUT for DaVinci Resolve, Premiere Pro, CapCut and Final Cut Pro. Runs in your browser. Nothing is uploaded.">
 <meta property="og:title" content="Free Colour Match LUT tool | Demarsive Media">
 <meta property="og:description" content="Match your footage to any look and download a free .cube LUT. Runs in your browser. Nothing is uploaded.">
 <meta property="og:image" content="https://demarsivemedia.com/assets/img/blog-demarsive.jpg">
@@ -81,6 +81,12 @@ input[type=range]{width:100%;height:44px;margin:0;background:transparent;accent-
 .cm-steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin-bottom:12px;border-radius:50%;background:#C3B1FF;color:#000;font-weight:600}
 .cm-steps b{color:#fff}
 .cm-steps code,.cm-box code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px;font-size:14px;word-break:break-all}
+.cm-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 0 6px;scrollbar-width:none}
+.cm-tabs::-webkit-scrollbar{display:none}
+.cm-tabs button{flex:none;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:#0E0E12;color:#D8D8DE;font-weight:600;font-size:16px;cursor:pointer}
+.cm-tabs button:hover{border-color:#C3B1FF;color:#fff}
+.cm-tabs button[aria-selected=true]{background:#C3B1FF;border-color:#C3B1FF;color:#000}
+.cm-panel[hidden]{display:none}
 .cm-box{margin-top:14px;padding:18px 20px;border-radius:18px;background:#0E0E12;border:1px solid rgba(255,255,255,.09);color:#D8D8DE;font-size:16px}
 .cm-box b{color:#fff}
 .cm-support{padding:clamp(24px,4vw,40px);border-radius:28px;background:linear-gradient(135deg,#1B1036,#3B1E8F 70%,#5B2FD0);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -110,7 +116,7 @@ footer a{color:#D6D6DA}
 <span class="cm-eyebrow">Free tool from the studio</span>
 <h1>Colour Match</h1>
 <p>Give it a photo whose colours you love and a frame from your footage. Get a LUT that pulls your footage towards that look.</p>
-<ul class="cm-chips"><li>Free</li><li>Nothing is uploaded</li><li>Works in Resolve, Premiere, CapCut</li></ul>
+<ul class="cm-chips"><li>Free</li><li>Nothing is uploaded</li><li>Works in Resolve, Premiere, CapCut, Final Cut</li></ul>
 </div>
 
 <section class="cm-card" aria-label="Colour match tool">
@@ -148,14 +154,57 @@ footer a{color:#D6D6DA}
 </section>
 
 <section class="cm-sec" aria-labelledby="h-how">
-<h2 id="h-how">How to use it in DaVinci Resolve</h2>
-<p>Works the same in the free version and Studio.</p>
+<h2 id="h-how">How to use your LUT</h2>
+<p>The same .cube file works in most editors. Pick yours.</p>
+<div class="cm-tabs" role="tablist" aria-label="Choose your editor">
+<button type="button" role="tab" id="t-dv" aria-controls="p-dv" aria-selected="true">DaVinci Resolve</button>
+<button type="button" role="tab" id="t-pr" aria-controls="p-pr" aria-selected="false" tabindex="-1">Premiere Pro</button>
+<button type="button" role="tab" id="t-cc" aria-controls="p-cc" aria-selected="false" tabindex="-1">CapCut</button>
+<button type="button" role="tab" id="t-fc" aria-controls="p-fc" aria-selected="false" tabindex="-1">Final Cut Pro</button>
+<button type="button" role="tab" id="t-ph" aria-controls="p-ph" aria-selected="false" tabindex="-1">On a phone</button>
+</div>
+
+<div class="cm-panel" role="tabpanel" id="p-dv" aria-labelledby="t-dv">
 <ol class="cm-steps">
-<li><b>Put the file where Resolve looks.</b> On the Color page open the LUTs panel (top left), right-click and choose <b>Reveal in Explorer</b> (Windows) or <b>Reveal in Finder</b> (Mac). Drop the .cube file in, then right-click again and choose <b>Refresh</b>.</li>
-<li><b>Apply it.</b> On the Color page, right-click a node, pick <b>3D LUT</b>, then choose your file from the list. You can also drag it from the LUTs panel onto a clip.</li>
-<li><b>Fine-tune.</b> Use the node's <b>Key</b> tab and drop <b>Gain</b> to blend the look in or out. Do a final pass on skin tones.</li>
+<li><b>Put the file where Resolve looks.</b> On the Color page open the <b>LUTs</b> panel (top left), right-click and choose <b>Reveal in Explorer</b> (Windows) or <b>Reveal in Finder</b> (Mac). Drop the .cube file in, then right-click again and choose <b>Refresh</b>.</li>
+<li><b>Apply it.</b> Right-click a node, pick <b>3D LUT</b>, then choose your file. You can also drag it from the LUTs panel onto a clip.</li>
+<li><b>Fine-tune.</b> In the node's <b>Key</b> tab, lower <b>Key Output Gain</b> to soften the look. Works in the free version and Studio.</li>
 </ol>
-<div class="cm-box"><b>Good to know:</b> the match is built from ordinary pictures, so it is made for normal, display-ready footage (Rec.709). If you shoot in log, first bring the clip to Rec.709, then add this LUT on the node after it.<br><br><b>Other editors:</b> Premiere Pro: Lumetri Color, Creative tab, Look, Browse. Most other editors, including CapCut on desktop, have a LUT import button in their colour or filter tools.</div>
+</div>
+
+<div class="cm-panel" role="tabpanel" id="p-pr" aria-labelledby="t-pr" hidden>
+<ol class="cm-steps">
+<li><b>Open Lumetri Color.</b> Select your clip, then go to <b>Window &gt; Lumetri Color</b>.</li>
+<li><b>Load the LUT.</b> Open the <b>Creative</b> section, click the <b>Look</b> menu and choose <b>Browse</b>. Pick your .cube file.</li>
+<li><b>Fine-tune.</b> Use the <b>Intensity</b> slider under Look to blend it in. To use it on many clips, put Lumetri on an <b>adjustment layer</b> above them.</li>
+</ol>
+</div>
+
+<div class="cm-panel" role="tabpanel" id="p-cc" aria-labelledby="t-cc" hidden>
+<ol class="cm-steps">
+<li><b>Use CapCut on your computer.</b> Loading your own LUT works in CapCut for Windows and Mac only. The phone app and the web version can't load .cube files yet.</li>
+<li><b>Import it.</b> Select your clip, open <b>Adjustment</b> on the right, choose <b>LUT</b>, then click <b>Import</b> and pick your .cube file.</li>
+<li><b>Apply and fine-tune.</b> Apply it to the clip, then lower <b>Intensity</b> if it is too strong. Tip: apply it as an adjustment layer to cover several clips.</li>
+</ol>
+</div>
+
+<div class="cm-panel" role="tabpanel" id="p-fc" aria-labelledby="t-fc" hidden>
+<ol class="cm-steps">
+<li><b>Add the Custom LUT effect.</b> Select your clip, open the <b>Effects</b> browser, choose the <b>Color</b> category and double-click <b>Custom LUT</b>.</li>
+<li><b>Choose your file.</b> In the Inspector, open the <b>LUT</b> menu, pick <b>Choose Custom LUT</b> and select your .cube file.</li>
+<li><b>Fine-tune.</b> Use the effect's <b>Mix</b> slider to blend the look in or out.</li>
+</ol>
+</div>
+
+<div class="cm-panel" role="tabpanel" id="p-ph" aria-labelledby="t-ph" hidden>
+<ol class="cm-steps">
+<li><b>Save the file.</b> On your phone the .cube file goes to Downloads (Android) or Files (iPhone).</li>
+<li><b>Use an app that loads LUTs.</b> CapCut on phones can't load them. Apps such as <b>VideoLUT</b> and <b>LumaFusion</b> can: look for an <b>Import LUT</b> option and pick your file.</li>
+<li><b>Or finish on a computer.</b> Edit on your phone, then do the colour in CapCut desktop, Resolve or Premiere for the best result.</li>
+</ol>
+</div>
+
+<div class="cm-box"><b>Good to know:</b> the match is built from ordinary pictures, so it is made for normal, display-ready footage (Rec.709), like most phone and camera video. If you shoot in log, first convert the clip to Rec.709, then add this LUT after it. Other editors (Filmora, Vegas, After Effects and more) also accept .cube files: look for a LUT option in their colour tools.</div>
 </section>
 
 <section class="cm-sec" aria-labelledby="h-priv">
@@ -293,6 +342,22 @@ footer a{color:#D6D6DA}
   }
   wire('drop-ref', 'file-ref', setRef);
   wire('drop-frame', 'file-frame', setFrame);
+
+  // editor tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.cm-tabs [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pick(t); });
+    t.addEventListener('keydown', function (e) {
+      var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (n) { e.preventDefault(); pick(tabs[(i + n + tabs.length) % tabs.length], true); }
+    });
+  });
+  var ua = navigator.userAgent || '';
+  if (/Android|iPhone|iPad/i.test(ua)) pick($('t-ph'));
 })();
 </script>
 </body>
