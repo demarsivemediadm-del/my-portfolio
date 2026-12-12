@@ -50,7 +50,18 @@ a{color:#5B2FD0}a:hover{color:#3F1FA0}
   #dm-nav:not(.open){flex-wrap:nowrap!important;gap:0 16px!important;padding:2px 18px!important;white-space:nowrap}
   #dm-nav.open{border-radius:24px}
   #dm-nav.open .dm-navlink{display:block;flex:1 1 100%;text-align:center;font-size:16px;padding:12px 0!important}
+  #dm-nav:not(.open) .dm-pin{display:inline-block;color:#E8E8EC!important;font-size:14px}
+  .dm-navwa{display:none}
 }
+@media (max-width: 440px){.dm-brandtxt{display:none}#dm-nav:not(.open){gap:0 18px!important}}
+.dm-fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));z-index:90;display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 22px 0 16px;border-radius:999px;background:#25D366;color:#06210F;font-family:'Inter',system-ui,sans-serif;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);transform:translateY(120px);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,background .2s}
+.dm-fab.show{transform:none;opacity:1}
+.dm-fab:hover{background:#2EE574}
+.dm-fab svg{width:28px;height:28px;flex:none}
+.dm-fab::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:dmfab 2.4s ease-out 1s 3}
+@keyframes dmfab{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+@media (max-width: 560px){.dm-fab{width:60px;height:60px;padding:0;justify-content:center}.dm-fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.dm-fab svg{width:32px;height:32px}}
+@media (prefers-reduced-motion: reduce){.dm-fab{transition:none}.dm-fab::before{animation:none}}
 #dm-modal,#dm-lightbox{position:fixed;inset:0;z-index:100;display:none;background:rgba(5,5,7,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow-y:auto}
 #dm-modal.open,#dm-lightbox.open{display:block}
 .dm-post h2{font-size:26px;letter-spacing:-.02em;margin:34px 0 10px}.dm-post p,.dm-post li{font-size:18px;line-height:1.65;color:#2c2c30}.dm-post a{color:#5B2FD0}
@@ -64,15 +75,15 @@ a{color:#5B2FD0}a:hover{color:#3F1FA0}
 <div style="background: #FFFFFF; color: #111113; font-family: 'Inter', system-ui, sans-serif; font-size: 17px; line-height: 1.5">
 
 <div style="position: sticky; top: 12px; z-index: 10; height: 0; overflow: visible"><header id="dm-nav" style="margin: 0 auto; width: fit-content; max-width: calc(100% - 24px); box-sizing: border-box; background: rgba(17, 17, 19, 0.78); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 36px rgba(0, 0, 0, 0.22); border-radius: 28px; color: #F5F5F3; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 30px; padding: 2px 28px; font-size: 13px">
-<a href="#top" style="color: #F5F5F3; text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 0; display: inline-flex; align-items: center; gap: 10px"><img src="assets/img/logo-white.png" alt="" style="height: 30px; width: auto; display: block">Demarsive Media</a>
-<a class="dm-navlink" href="/gallery" style="color: #D6D6DA; text-decoration: none; padding: 14px 0">Work</a>
+<a href="#top" style="color: #F5F5F3; text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 0; display: inline-flex; align-items: center; gap: 10px"><img src="assets/img/logo-white.png" alt="" style="height: 30px; width: auto; display: block"><span class="dm-brandtxt">Demarsive Media</span></a>
+<a class="dm-navlink dm-pin" href="/gallery" style="color: #D6D6DA; text-decoration: none; padding: 14px 0">Work</a>
 <a class="dm-navlink" href="#video" style="color: #D6D6DA; text-decoration: none; padding: 14px 0">Video</a>
 <a class="dm-navlink" href="#brand" style="color: #D6D6DA; text-decoration: none; padding: 14px 0">Branding</a>
-<a class="dm-navlink" href="#shop" style="color: #D6D6DA; text-decoration: none; padding: 14px 0">Shop</a>
-<a class="dm-navlink" href="#packages" style="color: #D6D6DA; text-decoration: none; padding: 14px 0">Packages</a>
+<a class="dm-navlink dm-pin" href="#shop" style="color: #D6D6DA; text-decoration: none; padding: 14px 0">Shop</a>
+<a class="dm-navlink dm-pin" href="#packages" style="color: #D6D6DA; text-decoration: none; padding: 14px 0">Packages</a>
 <a class="dm-navlink" href="#studio" style="color: #D6D6DA; text-decoration: none; padding: 14px 0">Studio</a>
 <a class="dm-navlink" href="#blog" style="color: #D6D6DA; text-decoration: none; padding: 14px 0">Blog</a>
-<button type="button" class="dm-menu" aria-expanded="false" aria-controls="dm-nav" style="background: none; border: 0; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 6px; cursor: pointer">Menu</button><a href="https://wa.me/233248037049" style="color: #FFFFFF; font-weight: 600; text-decoration: none; padding: 14px 0">WhatsApp</a>
+<button type="button" class="dm-menu" aria-expanded="false" aria-controls="dm-nav" style="background: none; border: 0; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 6px; cursor: pointer">Menu</button><a class="dm-navwa" href="https://wa.me/233248037049" style="color: #FFFFFF; font-weight: 600; text-decoration: none; padding: 14px 0">WhatsApp</a>
 </header></div>
 
 <section id="top" style="position: relative; overflow: hidden; background: #050507; color: #FFFFFF; padding: clamp(120px, 11vw, 160px) clamp(20px, 5vw, 72px) clamp(48px, 6vw, 84px); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: 12px">
@@ -803,6 +814,17 @@ new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(d);
 setInterval(function(){if(!vis||document.hidden)return;var top=cards.filter(function(c){return c.dataset.pos==='0'})[0];top.classList.add('fly');
 setTimeout(function(){cards.forEach(function(c){c.dataset.pos=String((+c.dataset.pos+3)%4)});top.classList.remove('fly');
 var nt=cards.filter(function(c){return c.dataset.pos==='0'})[0].dataset.name;chip.textContent=nt;if(word){word.classList.add('out');setTimeout(function(){word.textContent=words[nt];word.classList.remove('out')},300)}},450)},2800)})();</script>
+
+<a class="dm-fab" id="dm-fab" href="https://wa.me/233248037049?text=Hi%20Demarsive%20Media%2C%20I%20found%20you%20on%20your%20website." aria-label="Chat with us on WhatsApp">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3.2C8.9 3.2 3.2 8.9 3.2 16c0 2.3.6 4.5 1.7 6.4L3.1 28.9l6.7-1.8c1.9 1 4 1.6 6.2 1.6 7.1 0 12.8-5.7 12.8-12.8S23.1 3.2 16 3.2z"/><path fill="#25D366" d="M16 5.4c5.9 0 10.6 4.7 10.6 10.6S21.9 26.6 16 26.6c-2 0-3.9-.6-5.6-1.6l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.5 10.5 0 0 1 5.4 16C5.4 10.1 10.1 5.4 16 5.4z"/><path fill="#fff" d="M12.3 10.1c-.3-.6-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.5 4 6.2 5.5 3.1 1.2 3.7 1 4.4.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5l-2.5-1.2c-.3-.1-.6-.2-.8.2-.2.3-.9 1.2-1.1 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7l-1.2-2.8z"/></svg>
+<span>WhatsApp us</span></a>
+<script>
+(function () {
+  var f = document.getElementById('dm-fab'); if (!f) return;
+  function upd() { f.classList.toggle('show', (window.scrollY || 0) > Math.min(420, window.innerHeight * 0.5)); }
+  window.addEventListener('scroll', upd, { passive: true }); upd();
+})();
+</script>
 
 </body>
 </html>
