@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Colour Match LUT tool for DaVinci Resolve | Demarsive Media</title>
+<meta name="description" content="Match your footage to the colours of any photo and download a free .cube LUT for DaVinci Resolve, Premiere Pro and CapCut. Runs in your browser. Nothing is uploaded.">
+<meta property="og:title" content="Free Colour Match LUT tool | Demarsive Media">
+<meta property="og:description" content="Match your footage to any look and download a free .cube LUT. Runs in your browser. Nothing is uploaded.">
+<meta property="og:image" content="https://demarsivemedia.com/assets/img/blog-demarsive.jpg">
+<meta property="og:url" content="https://demarsivemedia.com/color-match">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://demarsivemedia.com/color-match">
+<link rel="icon" href="assets/img/logo-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Demarsive Colour Match","url":"https://demarsivemedia.com/color-match","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Organization","name":"Demarsive Media","url":"https://demarsivemedia.com/"}}</script>
+<style>
+html{background:#050507}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;background:#050507;color:#FFFFFF;font-size:17px;line-height:1.5}
+a{color:#C3B1FF}
+button,input{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible,.cm-drop:focus-within{outline:3px solid #8E6BFF;outline-offset:3px}
+.g-navwrap{position:sticky;top:12px;z-index:10;height:0}
+.g-nav{margin:0 auto;width:fit-content;max-width:calc(100% - 24px);box-sizing:border-box;background:rgba(17,17,19,.78);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 36px rgba(0,0,0,.22);border-radius:28px;display:flex;align-items:center;gap:0 26px;padding:2px 24px;font-size:14px;white-space:nowrap}
+.g-nav a{color:#D6D6DA;text-decoration:none;padding:14px 0}
+.g-nav a.g-brand{color:#F5F5F3;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:10px;padding:9px 0}
+.g-nav a.g-wa{color:#FFFFFF;font-weight:600}
+main{max-width:1100px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+.cm-head{padding:clamp(120px,11vw,160px) 0 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.cm-eyebrow{font-size:16px;font-weight:600;color:#C3B1FF}
+.cm-head h1{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.05;font-size:clamp(40px,6.2vw,84px)}
+.cm-head p{margin:0;color:#D8D8DE;font-size:clamp(19px,1.9vw,23px);max-width:680px}
+.cm-chips{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:6px 0 0;padding:0;list-style:none;color:#B9B9C2;font-size:15px}
+.cm-chips li::before{content:"✓ ";color:#C3B1FF}
+.cm-card{margin:36px 0 0;padding:clamp(18px,3vw,32px);border-radius:28px;background:linear-gradient(160deg,#14102A,#0B0818 60%);border:1px solid rgba(195,177,255,.22)}
+.cm-drops{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cm-drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:200px;padding:18px;border-radius:20px;border:2px dashed rgba(195,177,255,.45);background:rgba(255,255,255,.03);text-align:center;cursor:pointer;overflow:hidden;transition:border-color .2s,background .2s}
+.cm-drop:hover,.cm-drop.over{border-color:#C3B1FF;background:rgba(195,177,255,.09)}
+.cm-drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.cm-step{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#C3B1FF}
+.cm-drop strong{font-size:21px;font-weight:600}
+.cm-drop span.cm-hint{color:#B9B9C2;font-size:15px;max-width:260px}
+.cm-drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.cm-drop.has img{display:block}
+.cm-drop.has .cm-txt{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:26px 12px 12px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.82));display:flex;flex-direction:column;align-items:center}
+.cm-drop.has .cm-hint{display:none}
+.cm-drop.has strong{font-size:16px}
+.cm-txt{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cm-status{min-height:26px;margin:14px 0 0;text-align:center;color:#D8D8DE;font-size:16px}
+.cm-status.err{color:#FF9B9B}
+.cm-work{display:none;margin-top:8px}
+.cm-work.on{display:block}
+.cm-cmp{position:relative;width:100%;border-radius:18px;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize}
+.cm-cmp canvas{display:block;width:100%;height:auto}
+.cm-cmp canvas.cm-before{position:absolute;left:0;top:0;clip-path:inset(0 50% 0 0)}
+.cm-bar{position:absolute;top:0;bottom:0;left:50%;width:44px;margin-left:-22px;display:flex;align-items:center;justify-content:center;cursor:ew-resize}
+.cm-bar::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.6)}
+.cm-knob{position:relative;width:40px;height:40px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+.cm-tag{position:absolute;top:12px;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:13px;font-weight:600;pointer-events:none}
+.cm-tag.l{left:12px}.cm-tag.r{right:12px}
+.cm-ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center;margin-top:20px}
+.cm-ctl label{display:block}
+.cm-lab{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}
+.cm-lab output{color:#C3B1FF}
+input[type=range]{width:100%;height:44px;margin:0;background:transparent;accent-color:#C3B1FF}
+.cm-chk{display:flex;gap:10px;align-items:flex-start;color:#D8D8DE;font-size:15px;line-height:1.35;cursor:pointer}
+.cm-chk input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#C3B1FF}
+.cm-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:999px;border:0;font-weight:600;font-size:18px;text-decoration:none;cursor:pointer;background:#C3B1FF;color:#000}
+.cm-btn:hover{background:#D5C8FF}
+.cm-btn.alt{background:transparent;color:#fff;border:1px solid #C3B1FF}
+.cm-btn.alt:hover{background:rgba(195,177,255,.14)}
+.cm-btn[disabled]{opacity:.45;cursor:not-allowed}
+.cm-note{margin:10px 0 0;color:#A9A9B2;font-size:14.5px}
+.cm-sec{margin:clamp(48px,6vw,84px) 0 0}
+.cm-sec h2{margin:0 0 6px;font-weight:600;letter-spacing:-.02em;font-size:clamp(28px,3.4vw,44px);line-height:1.1}
+.cm-sec>p{margin:0 0 20px;color:#D8D8DE}
+.cm-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:0;padding:0;list-style:none;counter-reset:s}
+.cm-steps li{counter-increment:s;padding:20px;border-radius:20px;background:#0E0E12;border:1px solid rgba(255,255,255,.09);color:#D8D8DE}
+.cm-steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin-bottom:12px;border-radius:50%;background:#C3B1FF;color:#000;font-weight:600}
+.cm-steps b{color:#fff}
+.cm-steps code,.cm-box code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px;font-size:14px;word-break:break-all}
+.cm-box{margin-top:14px;padding:18px 20px;border-radius:18px;background:#0E0E12;border:1px solid rgba(255,255,255,.09);color:#D8D8DE;font-size:16px}
+.cm-box b{color:#fff}
+.cm-support{padding:clamp(24px,4vw,40px);border-radius:28px;background:linear-gradient(135deg,#1B1036,#3B1E8F 70%,#5B2FD0);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.cm-support h2{margin:0}
+.cm-support p{margin:0;color:#E4DDFF;max-width:560px}
+.cm-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}
+.cm-support .cm-btn:not(.alt){background:#fff}
+footer{padding:56px 20px 64px;text-align:center;color:#A9A9B2;font-size:15px}
+footer a{color:#D6D6DA}
+.cm-dl[hidden]{display:none}
+@media (max-width:820px){.g-nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(17,17,19,.95);gap:0 16px;padding:2px 18px}.g-nav .g-opt{display:none}.cm-ctl{grid-template-columns:1fr}.cm-btn.cm-dl{width:100%}}
+@media (max-width:560px){.cm-drops{gap:10px}.cm-drop{min-height:170px;padding:12px}.cm-drop strong{font-size:18px}.cm-drop .cm-hint{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.cm-drop{transition:none}}
+</style>
+</head>
+<body>
+<div class="g-navwrap"><header class="g-nav">
+<a class="g-brand" href="/"><img src="assets/img/logo-white.png" alt="" style="height:30px;width:auto;display:block">Demarsive Media</a>
+<a href="/">Home</a>
+<a class="g-opt" href="/#shop">Shop</a>
+<a class="g-opt" href="/gallery">Work</a>
+<a class="g-wa" href="https://wa.me/233248037049">WhatsApp</a>
+</header></div>
+
+<main>
+<div class="cm-head">
+<span class="cm-eyebrow">Free tool from the studio</span>
+<h1>Colour Match</h1>
+<p>Give it a photo whose colours you love and a frame from your footage. Get a LUT that pulls your footage towards that look.</p>
+<ul class="cm-chips"><li>Free</li><li>Nothing is uploaded</li><li>Works in Resolve, Premiere, CapCut</li></ul>
+</div>
+
+<section class="cm-card" aria-label="Colour match tool">
+<div class="cm-drops">
+<label class="cm-drop" id="drop-ref">
+<img alt="" id="img-ref">
+<input type="file" accept="image/*" id="file-ref" aria-label="Choose the reference image">
+<span class="cm-txt"><span class="cm-step">Step 1</span><strong>Reference look</strong><span class="cm-hint">Any photo or still whose colours you like. Tap or drop it here.</span></span>
+</label>
+<label class="cm-drop" id="drop-frame">
+<img alt="" id="img-frame">
+<input type="file" accept="image/*" id="file-frame" aria-label="Choose a frame from your footage">
+<span class="cm-txt"><span class="cm-step">Step 2</span><strong>Your frame</strong><span class="cm-hint">A frame exported from your own footage. Tap or drop it here.</span></span>
+</label>
+</div>
+<p class="cm-status" id="status" role="status" aria-live="polite">Choose both pictures to see the match.</p>
+
+<div class="cm-work" id="work">
+<div class="cm-cmp" id="cmp">
+<canvas id="cv-after" aria-label="Your frame after the match"></canvas>
+<canvas class="cm-before" id="cv-before" aria-label="Your frame before the match"></canvas>
+<span class="cm-tag l">Before</span><span class="cm-tag r">After</span>
+<div class="cm-bar" id="bar" role="slider" tabindex="0" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="cm-knob" aria-hidden="true">&#8596;</span></div>
+</div>
+<div class="cm-ctl">
+<div>
+<label for="strength"><span class="cm-lab"><span>Strength</span><output id="strength-out" for="strength">100%</output></span>
+<input type="range" id="strength" min="0" max="100" value="100"></label>
+</div>
+<button type="button" class="cm-btn cm-dl" id="download">Download .cube LUT</button>
+<label class="cm-chk" for="contrast"><input type="checkbox" id="contrast" checked><span><b>Match contrast too.</b>&nbsp;Matches the spread of lights and darks, not only the colour. Turn off for a gentler result.</span></label>
+</div>
+<p class="cm-note">The LUT you download has the strength you chose built in. Too strong? Pull the slider down and download again.</p>
+</div>
+</section>
+
+<section class="cm-sec" aria-labelledby="h-how">
+<h2 id="h-how">How to use it in DaVinci Resolve</h2>
+<p>Works the same in the free version and Studio.</p>
+<ol class="cm-steps">
+<li><b>Put the file where Resolve looks.</b> On the Color page open the LUTs panel (top left), right-click and choose <b>Reveal in Explorer</b> (Windows) or <b>Reveal in Finder</b> (Mac). Drop the .cube file in, then right-click again and choose <b>Refresh</b>.</li>
+<li><b>Apply it.</b> On the Color page, right-click a node, pick <b>3D LUT</b>, then choose your file from the list. You can also drag it from the LUTs panel onto a clip.</li>
+<li><b>Fine-tune.</b> Use the node's <b>Key</b> tab and drop <b>Gain</b> to blend the look in or out. Do a final pass on skin tones.</li>
+</ol>
+<div class="cm-box"><b>Good to know:</b> the match is built from ordinary pictures, so it is made for normal, display-ready footage (Rec.709). If you shoot in log, first bring the clip to Rec.709, then add this LUT on the node after it.<br><br><b>Other editors:</b> Premiere Pro: Lumetri Color, Creative tab, Look, Browse. Most other editors, including CapCut on desktop, have a LUT import button in their colour or filter tools.</div>
+</section>
+
+<section class="cm-sec" aria-labelledby="h-priv">
+<h2 id="h-priv">Private by design</h2>
+<p>Your pictures are processed on your own phone or laptop. They are never sent anywhere, and nothing is saved. Close the page and they are gone.</p>
+</section>
+
+<section class="cm-sec cm-support" id="support" aria-labelledby="h-sup">
+<h2 id="h-sup">Found it useful?</h2>
+<p>This tool is free and always will be. If it saved you time, you can say thanks with a small gift. It is completely optional.</p>
+<div class="cm-btns">
+<a class="cm-btn" id="support-btn" href="#" hidden rel="noopener">Support Demarsive</a>
+<a class="cm-btn alt" href="/#shop">More from the shop</a>
+<a class="cm-btn alt" href="https://wa.me/233248037049">WhatsApp us</a>
+</div>
+</section>
+</main>
+<footer>&copy; Demarsive Media &middot; Accra, Ghana &middot; <a href="/">Home</a> &middot; <a href="/gallery">Our work</a></footer>
+
+<script src="assets/color-match.js?v=3fbdcf3e"></script>
+<script>
+(function () {
+  'use strict';
+  var CM = window.ColorMatch, N = 33;
+  // Paystack gift link: set it here and the "Support Demarsive" button appears.
+  var SUPPORT_URL = '';
+  if (SUPPORT_URL) { var sb = document.getElementById('support-btn'); sb.href = SUPPORT_URL; sb.target = '_blank'; sb.hidden = false; }
+
+  function $(id) { return document.getElementById(id); }
+  var statusEl = $('status'), work = $('work');
+  var refStats = null, frameCtx = null, frameStats = null, orig = null, full = null, shown = null, outImg = null, lut = null, W = 0, H = 0;
+  var cvA = $('cv-after'), cvB = $('cv-before'), ctxA = cvA.getContext('2d'), ctxB = cvB.getContext('2d');
+  var strength = $('strength'), strengthOut = $('strength-out'), contrast = $('contrast');
+  var pending = null, busy = false;
+
+  function say(t, err) { statusEl.textContent = t; statusEl.className = 'cm-status' + (err ? ' err' : ''); }
+
+  function load(file) {
+    return new Promise(function (ok, bad) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () { URL.revokeObjectURL(url); ok(im); };
+      im.onerror = function () { URL.revokeObjectURL(url); bad(new Error('load')); };
+      im.src = url;
+    });
+  }
+  function draw(im, max) {
+    var s = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
+    var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * s)); c.height = Math.max(1, Math.round(im.naturalHeight * s));
+    var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, c.width, c.height);
+    return { canvas: c, ctx: x };
+  }
+  function thumb(imgEl, dropEl, im) {
+    var t = draw(im, 600); imgEl.src = t.canvas.toDataURL('image/jpeg', 0.8); dropEl.classList.add('has');
+  }
+
+  function fail(which) { say('That picture could not be opened. Try a JPG or PNG' + (which ? ' for the ' + which : '') + '. iPhone HEIC files need to be shared as JPG.', true); }
+
+  function setRef(file) {
+    load(file).then(function (im) {
+      var d = draw(im, 256); refStats = CM.stats(d.ctx.getImageData(0, 0, d.canvas.width, d.canvas.height).data);
+      thumb($('img-ref'), $('drop-ref'), im); rebuild(true);
+    }).catch(function () { fail('reference'); });
+  }
+  function setFrame(file) {
+    load(file).then(function (im) {
+      var max = Math.min(1100, Math.max(640, Math.round((window.innerWidth || 800) * (window.devicePixelRatio > 1 ? 1.5 : 1))));
+      var d = draw(im, max); W = d.canvas.width; H = d.canvas.height;
+      orig = d.ctx.getImageData(0, 0, W, H); frameStats = CM.stats(orig.data);
+      shown = ctxA.createImageData(W, H); full = new Uint8ClampedArray(orig.data.length);
+      cvA.width = cvB.width = W; cvB.height = cvA.height = H; ctxB.putImageData(orig, 0, 0);
+      thumb($('img-frame'), $('drop-frame'), im); rebuild(true);
+    }).catch(function () { fail('frame'); });
+  }
+
+  // Full match, drawn through the same LUT you download
+  function rebuild(heavy) {
+    if (!refStats || !orig) { say(refStats || orig ? 'Now choose the other picture.' : 'Choose both pictures to see the match.'); return; }
+    if (busy) { pending = heavy || pending; return; }
+    busy = true;
+    requestAnimationFrame(function () {
+      try {
+        if (heavy) {
+          var T = CM.makeTransform(frameStats, refStats, { contrast: contrast.checked });
+          lut = CM.buildLUT(T, 1, N);
+          CM.applyLUT(lut, N, orig.data, full);
+        }
+        paint();
+        work.classList.add('on'); say('Drag the line across the picture to compare. Then download your LUT.');
+      } catch (e) { say('Something went wrong with that pair. Try different pictures.', true); }
+      busy = false;
+      if (pending !== null) { var p = pending; pending = null; rebuild(p); }
+    });
+  }
+  function paint() {
+    CM.blend(orig.data, full, strength.value / 100, shown.data);
+    ctxA.putImageData(shown, 0, 0);
+  }
+
+  strength.addEventListener('input', function () { strengthOut.textContent = strength.value + '%'; if (full) { paint(); } });
+  contrast.addEventListener('change', function () { rebuild(true); });
+
+  $('download').addEventListener('click', function () {
+    if (!refStats || !orig) return;
+    var T = CM.makeTransform(frameStats, refStats, { contrast: contrast.checked });
+    var data = CM.toCube(CM.buildLUT(T, strength.value / 100, N), N, 'Demarsive Colour Match ' + strength.value + '%');
+    var blob = new Blob([data], { type: 'text/plain' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'demarsive-colour-match-' + strength.value + '.cube';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    say('Downloaded. Follow the steps below to use it in your editor.');
+  });
+
+  // before / after wipe
+  var cmp = $('cmp'), bar = $('bar'), pos = 50, drag = false;
+  function setPos(p) {
+    pos = Math.max(0, Math.min(100, p));
+    cvB.style.clipPath = 'inset(0 ' + (100 - pos) + '% 0 0)'; bar.style.left = pos + '%'; bar.setAttribute('aria-valuenow', Math.round(pos));
+  }
+  function fromEvent(e) { var r = cmp.getBoundingClientRect(); setPos((e.clientX - r.left) / r.width * 100); }
+  cmp.addEventListener('pointerdown', function (e) { drag = true; try { cmp.setPointerCapture(e.pointerId); } catch (x) {} fromEvent(e); });
+  cmp.addEventListener('pointermove', function (e) { if (drag) fromEvent(e); });
+  cmp.addEventListener('pointerup', function () { drag = false; });
+  cmp.addEventListener('pointercancel', function () { drag = false; });
+  bar.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { setPos(pos - 4); e.preventDefault(); } else if (e.key === 'ArrowRight') { setPos(pos + 4); e.preventDefault(); }
+  });
+  setPos(50);
+
+  // choose or drop files
+  function wire(dropId, inputId, handler) {
+    var d = $(dropId), inp = $(inputId);
+    inp.addEventListener('change', function () { if (inp.files && inp.files[0]) handler(inp.files[0]); inp.value = ''; });
+    ['dragenter', 'dragover'].forEach(function (n) { d.addEventListener(n, function (e) { e.preventDefault(); d.classList.add('over'); }); });
+    ['dragleave', 'drop'].forEach(function (n) { d.addEventListener(n, function (e) { e.preventDefault(); d.classList.remove('over'); }); });
+    d.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) handler(f); });
+  }
+  wire('drop-ref', 'file-ref', setRef);
+  wire('drop-frame', 'file-frame', setFrame);
+})();
+</script>
+</body>
+</html>
