@@ -116,7 +116,7 @@ footer a{color:#D6D6DA}
 <span class="cm-eyebrow">Free tool from the studio</span>
 <h1>Colour Match</h1>
 <p>Give it a photo whose colours you love and a frame from your footage. Get a LUT that pulls your footage towards that look.</p>
-<ul class="cm-chips"><li>Free</li><li>Nothing is uploaded</li><li>Works in Resolve, Premiere, CapCut, Final Cut</li></ul>
+<ul class="cm-chips"><li>Free</li><li>Nothing is uploaded</li><li>Works in Resolve, Premiere, CapCut, Photoshop and more</li></ul>
 </div>
 
 <section class="cm-card" aria-label="Colour match tool">
@@ -129,7 +129,7 @@ footer a{color:#D6D6DA}
 <label class="cm-drop" id="drop-frame">
 <img alt="" id="img-frame">
 <input type="file" accept="image/*" id="file-frame" aria-label="Choose a frame from your footage">
-<span class="cm-txt"><span class="cm-step">Step 2</span><strong>Your frame</strong><span class="cm-hint">A frame exported from your own footage. Tap or drop it here.</span></span>
+<span class="cm-txt"><span class="cm-step">Step 2</span><strong>Your frame</strong><span class="cm-hint">A frame from your footage, or the photo you want to grade. Tap or drop it here.</span></span>
 </label>
 </div>
 <p class="cm-status" id="status" role="status" aria-live="polite">Choose both pictures to see the match.</p>
@@ -155,12 +155,14 @@ footer a{color:#D6D6DA}
 
 <section class="cm-sec" aria-labelledby="h-how">
 <h2 id="h-how">How to use your LUT</h2>
-<p>The same .cube file works in most editors. Pick yours.</p>
+<p>The same .cube file works in video editors and photo apps, so you can use it on footage, photos and flyers. Pick yours.</p>
 <div class="cm-tabs" role="tablist" aria-label="Choose your editor">
 <button type="button" role="tab" id="t-dv" aria-controls="p-dv" aria-selected="true">DaVinci Resolve</button>
 <button type="button" role="tab" id="t-pr" aria-controls="p-pr" aria-selected="false" tabindex="-1">Premiere Pro</button>
 <button type="button" role="tab" id="t-cc" aria-controls="p-cc" aria-selected="false" tabindex="-1">CapCut</button>
 <button type="button" role="tab" id="t-fc" aria-controls="p-fc" aria-selected="false" tabindex="-1">Final Cut Pro</button>
+<button type="button" role="tab" id="t-ps" aria-controls="p-ps" aria-selected="false" tabindex="-1">Photoshop</button>
+<button type="button" role="tab" id="t-af" aria-controls="p-af" aria-selected="false" tabindex="-1">Affinity Photo</button>
 <button type="button" role="tab" id="t-ph" aria-controls="p-ph" aria-selected="false" tabindex="-1">On a phone</button>
 </div>
 
@@ -193,6 +195,22 @@ footer a{color:#D6D6DA}
 <li><b>Add the Custom LUT effect.</b> Select your clip, open the <b>Effects</b> browser, choose the <b>Color</b> category and double-click <b>Custom LUT</b>.</li>
 <li><b>Choose your file.</b> In the Inspector, open the <b>LUT</b> menu, pick <b>Choose Custom LUT</b> and select your .cube file.</li>
 <li><b>Fine-tune.</b> Use the effect's <b>Mix</b> slider to blend the look in or out.</li>
+</ol>
+</div>
+
+<div class="cm-panel" role="tabpanel" id="p-ps" aria-labelledby="t-ps" hidden>
+<ol class="cm-steps">
+<li><b>Add a Color Lookup layer.</b> Open your photo or flyer, then go to <b>Layer &gt; New Adjustment Layer &gt; Color Lookup</b>.</li>
+<li><b>Load the LUT.</b> In the Properties panel, open the <b>3DLUT File</b> menu, choose <b>Load 3D LUT</b> and pick your .cube file.</li>
+<li><b>Fine-tune.</b> Lower the layer's <b>Opacity</b> to soften it, or paint on its mask to keep the look off faces or text.</li>
+</ol>
+</div>
+
+<div class="cm-panel" role="tabpanel" id="p-af" aria-labelledby="t-af" hidden>
+<ol class="cm-steps">
+<li><b>Add a LUT adjustment.</b> Open your image and choose <b>Layer &gt; New Adjustment &gt; LUT</b>, or the LUT option in the Adjustments panel.</li>
+<li><b>Load the file.</b> Click <b>Load LUT</b> and pick your .cube file.</li>
+<li><b>Fine-tune.</b> Lower the adjustment's <b>Opacity</b> to blend it, and mask areas you want left alone.</li>
 </ol>
 </div>
 
