@@ -62,11 +62,11 @@
     var s = 1 - ss(12, 52, L), h = ss(48, 88, L), m = Math.max(0, 1 - s - h), t = s + m + h;
     out[0] = s / t; out[1] = m / t; out[2] = h / t; return out;
   }
-  // how much a colour looks like skin, 0..1 (smooth, so the LUT has no seams)
+  // how much a colour looks like skin, 0..1, for every skin tone from deep to light (smooth, so the LUT has no seams)
   function skinWeight(L, a, b) {
     var C = Math.sqrt(a * a + b * b); if (C < 3) return 0;
     var h = Math.atan2(b, a) * 57.29578, dh = (h - 52) / 20;
-    return Math.exp(-dh * dh * 0.5) * ss(6, 13, C) * (1 - ss(42, 58, C)) * ss(18, 32, L) * (1 - ss(90, 98, L));
+    return Math.exp(-dh * dh * 0.5) * ss(5, 11, C) * (1 - ss(46, 62, C)) * ss(3, 10, L) * (1 - ss(92, 99, L));
   }
 
   /* ---------- image statistics ---------- */
@@ -161,7 +161,7 @@
         if (w > 0.001) {
           var ka = a0 + (a - a0) * 0.2, kb = b0 + (bb - b0) * 0.2;
           a += (ka - a) * w; bb += (kb - bb) * w;
-          L += (L0 + (L - L0) * 0.6 - L) * w;
+          L += (L0 + (L - L0) * 0.25 - L) * w;
         }
       }
       L = clamp(L, 0, 100);
@@ -185,7 +185,17 @@
       var x = clamp(L, 0, 100) / 100 * (BINS - 1), i0 = Math.floor(x), t = x - i0, i1 = Math.min(BINS - 1, i0 + 1);
       return curve[i0] * (1 - t) + curve[i1] * t;
     } : function (L) { return (L - src.mean[0]) * kL + ref.mean[0]; };
-    return core({ Lmap: Lmap, sub: src.zone, add: ref.zone, kA: kA, kB: kB, protect: opts.protect });
+    return core({ Lmap: safeL(Lmap), sub: src.zone, add: ref.zone, kA: kA, kB: kB, protect: opts.protect });
+  }
+  // A grade changes mood, not exposure: brightness moves at most ~14 points (soft limit), and
+  // brightening eases off towards white so highlights keep their detail instead of clipping.
+  function safeL(Lmap) {
+    return function (L) {
+      var d = Lmap(L) - L;
+      d = 14 * Math.tanh(d / 14);
+      if (d > 0) d *= 1 - 0.75 * ss(70, 100, L);
+      return L + d;
+    };
   }
 
   /* ---------- starter looks (the studio's own) ---------- */
