@@ -177,6 +177,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         <div id="s-totals" class="row"></div>
         <div id="s-list" style="overflow-x:auto"></div>
       </div>
+      <div class="card stack">
+        <h2>Colour Match</h2>
+        <p class="muted">How people use the free tool at /color-match. Counting started on 12 December 2026.</p>
+        <div id="s-tool" class="row"></div>
+        <h2>Waiting for the pack</h2>
+        <p class="muted">People who asked to hear first when the paid pack is ready. Message them when it launches.</p>
+        <div id="s-wait"></div>
+      </div>
     </section>
 
     <section id="t-home" hidden>
@@ -488,12 +496,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   function loadStats() {
     var since = new Date(Date.now() - 29 * 864e5).toISOString().slice(0, 10);
     return sb.from('site_events').select('*').gte('day', since).order('day', { ascending: false }).then(function (r) {
-      var rows = check(r), days = {}, tot = { visit: 0, gallery: 0, whatsapp: 0, contact: 0 };
+      var rows = check(r), days = {}, tot = { visit: 0, gallery: 0, whatsapp: 0, contact: 0, tool: 0, lut: 0, photo: 0 };
       rows.forEach(function (x) { (days[x.day] = days[x.day] || {})[x.name] = x.n; if (x.name in tot) tot[x.name] += x.n; });
       var totals = $('s-totals'); totals.innerHTML = '';
       [['Visits', tot.visit], ['Gallery opens', tot.gallery], ['WhatsApp taps', tot.whatsapp], ['Contact messages', tot.contact]].forEach(function (t) {
         totals.appendChild(el('div', { class: 'hint' }, [el('p', { class: 'muted', text: t[0] }), el('h2', { text: String(t[1]) })]));
       });
+      var tl = $('s-tool'); tl.innerHTML = '';
+      [['Tool opens', tot.tool], ['LUT downloads', tot.lut], ['Photo downloads', tot.photo]].forEach(function (t) {
+        tl.appendChild(el('div', { class: 'hint' }, [el('p', { class: 'muted', text: t[0] }), el('h2', { text: String(t[1]) })]));
+      });
+      loadWaitlist();
       var list = $('s-list'); list.innerHTML = '';
       var keys = Object.keys(days);
       if (!keys.length) return list.appendChild(el('p', { class: 'muted', text: 'Nothing counted yet. Check back after the site has had some visitors.' }));
@@ -505,6 +518,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       });
       list.appendChild(table);
     });
+  }
+
+  function loadWaitlist() {
+    return sb.from('pack_waitlist').select('*').order('created_at', { ascending: false }).then(function (r) {
+      var rows = check(r), box = $('s-wait'); box.innerHTML = '';
+      if (!rows.length) return box.appendChild(el('p', { class: 'muted', text: 'Nobody yet.' }));
+      box.appendChild(el('p', { class: 'muted', text: rows.length + (rows.length === 1 ? ' person' : ' people') + ' waiting' }));
+      rows.forEach(function (w) {
+        var del = delBtn(function () { return sb.from('pack_waitlist').delete().eq('id', w.id).then(function (x) { check(x); toast('Removed'); return loadWaitlist(); }); });
+        var digits = w.contact.replace(/[^0-9]/g, ''), isMail = w.contact.indexOf('@') > 0;
+        var link = isMail ? 'mailto:' + w.contact : 'https://wa.me/' + (digits.charAt(0) === '0' ? '233' + digits.slice(1) : digits);
+        box.appendChild(el('div', { class: 'item' }, [el('div', { class: 'body' }, [
+          el('h3', { text: w.name }),
+          el('p', {}, [el('a', { href: link, target: '_blank', rel: 'noopener', text: w.contact })]),
+          el('p', { class: 'muted', text: new Date(w.created_at).toLocaleString() }),
+          el('div', { class: 'btns' }, [del])
+        ])]));
+      });
+    }).catch(fail);
   }
 
   // ---------- tabs ----------

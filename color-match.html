@@ -87,6 +87,17 @@ input[type=range]{width:100%;height:44px;margin:0;background:transparent;accent-
 .cm-tabs button:hover{border-color:#C3B1FF;color:#fff}
 .cm-tabs button[aria-selected=true]{background:#C3B1FF;border-color:#C3B1FF;color:#000}
 .cm-panel[hidden]{display:none}
+.cm-dls{display:flex;flex-direction:column;gap:10px}
+.cm-wait{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;padding:clamp(24px,4vw,40px);border-radius:28px;background:#0E0E12;border:1px solid rgba(195,177,255,.22)}
+.cm-wait h2{margin:6px 0 10px}
+.cm-wait p{margin:0;color:#D8D8DE}
+.cm-form{display:flex;flex-direction:column;gap:12px}
+.cm-form label span{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.cm-form input{box-sizing:border-box;width:100%;min-height:52px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:#050507;color:#fff;font-size:17px}
+.cm-form input:focus{border-color:#C3B1FF}
+.cm-form .cm-btn{width:100%}
+.cm-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cm-ok{color:#B9F5C8!important}.cm-bad{color:#FF9B9B!important}
 .cm-box{margin-top:14px;padding:18px 20px;border-radius:18px;background:#0E0E12;border:1px solid rgba(255,255,255,.09);color:#D8D8DE;font-size:16px}
 .cm-box b{color:#fff}
 .cm-support{padding:clamp(24px,4vw,40px);border-radius:28px;background:linear-gradient(135deg,#1B1036,#3B1E8F 70%,#5B2FD0);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -97,7 +108,7 @@ input[type=range]{width:100%;height:44px;margin:0;background:transparent;accent-
 footer{padding:56px 20px 64px;text-align:center;color:#A9A9B2;font-size:15px}
 footer a{color:#D6D6DA}
 .cm-dl[hidden]{display:none}
-@media (max-width:820px){.g-nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(17,17,19,.95);gap:0 16px;padding:2px 18px}.g-nav .g-opt{display:none}.cm-ctl{grid-template-columns:1fr}.cm-btn.cm-dl{width:100%}}
+@media (max-width:820px){.g-nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(17,17,19,.95);gap:0 16px;padding:2px 18px}.g-nav .g-opt{display:none}.cm-ctl{grid-template-columns:1fr}.cm-wait{grid-template-columns:1fr}.cm-btn.cm-dl{width:100%}}
 @media (max-width:560px){.cm-drops{gap:10px}.cm-drop{min-height:170px;padding:12px}.cm-drop strong{font-size:18px}.cm-drop .cm-hint{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.cm-drop{transition:none}}
 </style>
@@ -146,10 +157,13 @@ footer a{color:#D6D6DA}
 <label for="strength"><span class="cm-lab"><span>Strength</span><output id="strength-out" for="strength">100%</output></span>
 <input type="range" id="strength" min="0" max="100" value="100"></label>
 </div>
+<div class="cm-dls">
 <button type="button" class="cm-btn cm-dl" id="download">Download .cube LUT</button>
+<button type="button" class="cm-btn alt cm-dl" id="download-img">Download graded photo</button>
+</div>
 <label class="cm-chk" for="contrast"><input type="checkbox" id="contrast" checked><span><b>Match contrast too.</b>&nbsp;Matches the spread of lights and darks, not only the colour. Turn off for a gentler result.</span></label>
 </div>
-<p class="cm-note">The LUT you download has the strength you chose built in. Too strong? Pull the slider down and download again.</p>
+<p class="cm-note">Both downloads use the strength you chose. The photo comes out at up to 4096 px, ready for a post or a flyer. Too strong? Pull the slider down and download again.</p>
 </div>
 </section>
 
@@ -230,6 +244,21 @@ footer a{color:#D6D6DA}
 <p>Your pictures are processed on your own phone or laptop. They are never sent anywhere, and nothing is saved. Close the page and they are gone.</p>
 </section>
 
+<section class="cm-sec cm-wait" aria-labelledby="h-wait">
+<div>
+<span class="cm-eyebrow">Coming next</span>
+<h2 id="h-wait">The Demarsive Resolve pack</h2>
+<p>Ready-made looks and caption presets for DaVinci Resolve, from the studio. Leave your WhatsApp number or email and you will hear first when it is ready, with an early-bird price.</p>
+</div>
+<form id="wait-form" class="cm-form" novalidate>
+<label><span>Your name</span><input name="name" autocomplete="name" maxlength="80" required></label>
+<label><span>WhatsApp number or email</span><input name="contact" autocomplete="email" maxlength="120" required></label>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="cm-hp">
+<button type="submit" class="cm-btn">Tell me first</button>
+<p class="cm-note" id="wait-msg" role="status" aria-live="polite">We only message you about the pack. No spam.</p>
+</form>
+</section>
+
 <section class="cm-sec cm-support" id="support" aria-labelledby="h-sup">
 <h2 id="h-sup">Found it useful?</h2>
 <p>This tool is free and always will be. If it saved you time, you can say thanks with a small gift. It is completely optional.</p>
@@ -242,6 +271,7 @@ footer a{color:#D6D6DA}
 </main>
 <footer>&copy; Demarsive Media &middot; Accra, Ghana &middot; <a href="/">Home</a> &middot; <a href="/gallery">Our work</a></footer>
 
+<script src="assets/dm-data.js?v=3471cdc5"></script>
 <script src="assets/color-match.js?v=3fbdcf3e"></script>
 <script>
 (function () {
@@ -256,7 +286,9 @@ footer a{color:#D6D6DA}
   var refStats = null, frameCtx = null, frameStats = null, orig = null, full = null, shown = null, outImg = null, lut = null, W = 0, H = 0;
   var cvA = $('cv-after'), cvB = $('cv-before'), ctxA = cvA.getContext('2d'), ctxB = cvB.getContext('2d');
   var strength = $('strength'), strengthOut = $('strength-out'), contrast = $('contrast');
-  var pending = null, busy = false;
+  var pending = null, busy = false, frameImg = null;
+  function track(n, once) { try { window.DM && DM.track(n, once); } catch (e) {} }
+  track('tool', true);
 
   function say(t, err) { statusEl.textContent = t; statusEl.className = 'cm-status' + (err ? ' err' : ''); }
 
@@ -289,6 +321,7 @@ footer a{color:#D6D6DA}
   function setFrame(file) {
     load(file).then(function (im) {
       var max = Math.min(1100, Math.max(640, Math.round((window.innerWidth || 800) * (window.devicePixelRatio > 1 ? 1.5 : 1))));
+      frameImg = im;
       var d = draw(im, max); W = d.canvas.width; H = d.canvas.height;
       orig = d.ctx.getImageData(0, 0, W, H); frameStats = CM.stats(orig.data);
       shown = ctxA.createImageData(W, H); full = new Uint8ClampedArray(orig.data.length);
@@ -332,7 +365,42 @@ footer a{color:#D6D6DA}
     a.href = URL.createObjectURL(blob); a.download = 'demarsive-colour-match-' + strength.value + '.cube';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
     say('Downloaded. Follow the steps below to use it in your editor.');
+    track('lut');
   });
+
+  $('download-img').addEventListener('click', function () {
+    if (!refStats || !frameImg) return;
+    var btn = this; btn.disabled = true; say('Making your full-size photo…');
+    setTimeout(function () {
+      try {
+        var d = draw(frameImg, 4096), w = d.canvas.width, h = d.canvas.height;
+        var px = d.ctx.getImageData(0, 0, w, h);
+        var T = CM.makeTransform(frameStats, refStats, { contrast: contrast.checked });
+        CM.applyLUT(CM.buildLUT(T, strength.value / 100, N), N, px.data, px.data);
+        d.ctx.putImageData(px, 0, 0);
+        d.canvas.toBlob(function (blob) {
+          btn.disabled = false;
+          if (!blob) { say('That photo is too big for this device. Try a smaller one.', true); return; }
+          var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'demarsive-graded-' + strength.value + '.jpg';
+          document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+          say('Photo downloaded (' + w + ' × ' + h + ').'); track('photo');
+        }, 'image/jpeg', 0.92);
+      } catch (e) { btn.disabled = false; say('That photo is too big for this device. Try a smaller one.', true); }
+    }, 30);
+  });
+
+  // pack waitlist
+  var wf = $('wait-form'), wm = $('wait-msg');
+  wf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = wf.name.value.trim(), contact = wf.contact.value.trim();
+    if (!name || contact.length < 5) { wm.textContent = 'Please add your name and a WhatsApp number or email.'; wm.className = 'cm-note cm-bad'; return; }
+    var b = wf.querySelector('button'); b.disabled = true; wm.textContent = 'Saving…'; wm.className = 'cm-note';
+    DM.rpc('join_waitlist', { p_name: name, p_contact: contact, p_hp: wf.website.value }).then(function () {
+      wf.reset(); wm.textContent = 'You are on the list. We will message you when the pack is ready.'; wm.className = 'cm-note cm-ok';
+    }).catch(function (err) { wm.textContent = err.message || 'Something went wrong. Please try again.'; wm.className = 'cm-note cm-bad'; }).then(function () { b.disabled = false; });
+  });
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="wa.me"]'); if (a) track('whatsapp'); });
 
   // before / after wipe
   var cmp = $('cmp'), bar = $('bar'), pos = 50, drag = false;
