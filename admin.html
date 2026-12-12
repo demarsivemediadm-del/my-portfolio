@@ -496,14 +496,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   function loadStats() {
     var since = new Date(Date.now() - 29 * 864e5).toISOString().slice(0, 10);
     return sb.from('site_events').select('*').gte('day', since).order('day', { ascending: false }).then(function (r) {
-      var rows = check(r), days = {}, tot = { visit: 0, gallery: 0, whatsapp: 0, contact: 0, tool: 0, lut: 0, photo: 0 };
+      var rows = check(r), days = {}, tot = { visit: 0, gallery: 0, whatsapp: 0, contact: 0, tool: 0, lut: 0, photo: 0, card: 0 };
       rows.forEach(function (x) { (days[x.day] = days[x.day] || {})[x.name] = x.n; if (x.name in tot) tot[x.name] += x.n; });
       var totals = $('s-totals'); totals.innerHTML = '';
       [['Visits', tot.visit], ['Gallery opens', tot.gallery], ['WhatsApp taps', tot.whatsapp], ['Contact messages', tot.contact]].forEach(function (t) {
         totals.appendChild(el('div', { class: 'hint' }, [el('p', { class: 'muted', text: t[0] }), el('h2', { text: String(t[1]) })]));
       });
       var tl = $('s-tool'); tl.innerHTML = '';
-      [['Tool opens', tot.tool], ['LUT downloads', tot.lut], ['Photo downloads', tot.photo]].forEach(function (t) {
+      [['Tool opens', tot.tool], ['LUT downloads', tot.lut], ['Photo downloads', tot.photo], ['Before/after shares', tot.card]].forEach(function (t) {
         tl.appendChild(el('div', { class: 'hint' }, [el('p', { class: 'muted', text: t[0] }), el('h2', { text: String(t[1]) })]));
       });
       loadWaitlist();

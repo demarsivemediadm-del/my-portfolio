@@ -98,6 +98,20 @@ input[type=range]{width:100%;height:44px;margin:0;background:transparent;accent-
 .cm-form .cm-btn{width:100%}
 .cm-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .cm-ok{color:#B9F5C8!important}.cm-bad{color:#FF9B9B!important}
+.cm-looks{margin:18px 0 0}
+.cm-looks-t{margin:0 0 10px;color:#D8D8DE;font-size:15px;text-align:center}
+.cm-look-row{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none;justify-content:safe center}
+.cm-look-row::-webkit-scrollbar{display:none}
+.cm-look{flex:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px 0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:#0E0E12;color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.cm-look i{width:36px;height:36px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.25)}
+.cm-look:hover{border-color:#C3B1FF}
+.cm-look[aria-pressed=true]{background:#C3B1FF;color:#000;border-color:#C3B1FF}
+.cm-sliders{display:flex;flex-direction:column;gap:6px}
+.cm-hint2{margin:0;color:#A9A9B2;font-size:14px;line-height:1.4}
+.cm-pal{margin-top:22px}
+.cm-sw{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:4px 0 8px}
+.cm-sw button{display:flex;flex-direction:column;justify-content:flex-end;min-height:84px;padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,.15);cursor:pointer;font:600 13px Inter,system-ui,sans-serif;text-align:left}
+.cm-sw span{background:rgba(0,0,0,.55);color:#fff;padding:3px 6px;border-radius:6px;width:max-content;max-width:100%;overflow:hidden}
 .cm-box{margin-top:14px;padding:18px 20px;border-radius:18px;background:#0E0E12;border:1px solid rgba(255,255,255,.09);color:#D8D8DE;font-size:16px}
 .cm-box b{color:#fff}
 .cm-support{padding:clamp(24px,4vw,40px);border-radius:28px;background:linear-gradient(135deg,#1B1036,#3B1E8F 70%,#5B2FD0);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -108,8 +122,8 @@ input[type=range]{width:100%;height:44px;margin:0;background:transparent;accent-
 footer{padding:56px 20px 64px;text-align:center;color:#A9A9B2;font-size:15px}
 footer a{color:#D6D6DA}
 .cm-dl[hidden]{display:none}
-@media (max-width:820px){.g-nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(17,17,19,.95);gap:0 16px;padding:2px 18px}.g-nav .g-opt{display:none}.cm-ctl{grid-template-columns:1fr}.cm-wait{grid-template-columns:1fr}.cm-btn.cm-dl{width:100%}}
-@media (max-width:560px){.cm-drops{gap:10px}.cm-drop{min-height:170px;padding:12px}.cm-drop strong{font-size:18px}.cm-drop .cm-hint{font-size:14px}}
+@media (max-width:820px){.g-nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(17,17,19,.95);gap:0 16px;padding:2px 18px}.g-nav .g-opt{display:none}.cm-ctl{grid-template-columns:1fr}.cm-look-row{justify-content:flex-start}.cm-wait{grid-template-columns:1fr}.cm-btn.cm-dl{width:100%}}
+@media (max-width:560px){.cm-sw{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.cm-sw button{min-height:64px;padding:5px;font-size:11px}.cm-sw span{padding:2px 4px}.cm-drops{gap:10px}.cm-drop{min-height:170px;padding:12px}.cm-drop strong{font-size:18px}.cm-drop .cm-hint{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.cm-drop{transition:none}}
 </style>
 </head>
@@ -135,7 +149,7 @@ footer a{color:#D6D6DA}
 <label class="cm-drop" id="drop-ref">
 <img alt="" id="img-ref">
 <input type="file" accept="image/*" id="file-ref" aria-label="Choose the reference image">
-<span class="cm-txt"><span class="cm-step">Step 1</span><strong>Reference look</strong><span class="cm-hint">Any photo or still whose colours you like. Tap or drop it here.</span></span>
+<span class="cm-txt"><span class="cm-step">Step 1</span><strong>Reference look</strong><span class="cm-hint">Any photo or still whose colours you like. Tap or drop it here. Or pick a look below.</span></span>
 </label>
 <label class="cm-drop" id="drop-frame">
 <img alt="" id="img-frame">
@@ -143,7 +157,11 @@ footer a{color:#D6D6DA}
 <span class="cm-txt"><span class="cm-step">Step 2</span><strong>Your frame</strong><span class="cm-hint">A frame from your footage, or the photo you want to grade. Tap or drop it here.</span></span>
 </label>
 </div>
-<p class="cm-status" id="status" role="status" aria-live="polite">Choose both pictures to see the match.</p>
+<div class="cm-looks">
+<p class="cm-looks-t" id="looks-t">No reference? Start from a studio look and only add your frame.</p>
+<div class="cm-look-row" role="group" aria-labelledby="looks-t" id="look-row"></div>
+</div>
+<p class="cm-status" id="status" role="status" aria-live="polite">Choose both pictures, or a look and your frame.</p>
 
 <div class="cm-work" id="work">
 <div class="cm-cmp" id="cmp">
@@ -153,17 +171,26 @@ footer a{color:#D6D6DA}
 <div class="cm-bar" id="bar" role="slider" tabindex="0" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="cm-knob" aria-hidden="true">&#8596;</span></div>
 </div>
 <div class="cm-ctl">
-<div>
+<div class="cm-sliders">
 <label for="strength"><span class="cm-lab"><span>Strength</span><output id="strength-out" for="strength">100%</output></span>
 <input type="range" id="strength" min="0" max="100" value="100"></label>
+<label for="skin"><span class="cm-lab"><span>Protect skin tones</span><output id="skin-out" for="skin">60%</output></span>
+<input type="range" id="skin" min="0" max="100" value="60" aria-describedby="skin-hint"></label>
+<p class="cm-hint2" id="skin-hint">Keeps faces natural while the rest of the picture takes the look. Turn it up if skin looks too orange, green or grey.</p>
+<label class="cm-chk" for="contrast" id="contrast-wrap"><input type="checkbox" id="contrast" checked><span><b>Match contrast too.</b>&nbsp;Matches the spread of lights and darks, not only the colour. Turn off for a gentler result.</span></label>
 </div>
 <div class="cm-dls">
 <button type="button" class="cm-btn cm-dl" id="download">Download .cube LUT</button>
 <button type="button" class="cm-btn alt cm-dl" id="download-img">Download graded photo</button>
+<button type="button" class="cm-btn alt cm-dl" id="share-card">Share before / after</button>
 </div>
-<label class="cm-chk" for="contrast"><input type="checkbox" id="contrast" checked><span><b>Match contrast too.</b>&nbsp;Matches the spread of lights and darks, not only the colour. Turn off for a gentler result.</span></label>
 </div>
-<p class="cm-note">Both downloads use the strength you chose. The photo comes out at up to 4096 px, ready for a post or a flyer. Too strong? Pull the slider down and download again.</p>
+<div class="cm-pal" id="pal" hidden>
+<p class="cm-lab"><span id="pal-t">Colours in your reference</span></p>
+<div class="cm-sw" id="pal-sw"></div>
+<p class="cm-hint2">Tap a colour to copy its code. Use them for text and shapes on your flyer so everything matches.</p>
+</div>
+<p class="cm-note">Downloads use the strength and skin setting you chose. The photo comes out at up to 4096 px, ready for a post or a flyer. Too strong? Pull the slider down and download again.</p>
 </div>
 </section>
 
@@ -272,7 +299,7 @@ footer a{color:#D6D6DA}
 <footer>&copy; Demarsive Media &middot; Accra, Ghana &middot; <a href="/">Home</a> &middot; <a href="/gallery">Our work</a></footer>
 
 <script src="assets/dm-data.js?v=3471cdc5"></script>
-<script src="assets/color-match.js?v=3fbdcf3e"></script>
+<script src="assets/color-match.js?v=618827d9"></script>
 <script>
 (function () {
   'use strict';
@@ -285,11 +312,18 @@ footer a{color:#D6D6DA}
   var statusEl = $('status'), work = $('work');
   var refStats = null, frameCtx = null, frameStats = null, orig = null, full = null, shown = null, outImg = null, lut = null, W = 0, H = 0;
   var cvA = $('cv-after'), cvB = $('cv-before'), ctxA = cvA.getContext('2d'), ctxB = cvB.getContext('2d');
-  var strength = $('strength'), strengthOut = $('strength-out'), contrast = $('contrast');
+  var strength = $('strength'), strengthOut = $('strength-out'), contrast = $('contrast'), skin = $('skin'), skinOut = $('skin-out');
+  var mode = 'ref', look = null;
   var pending = null, busy = false, frameImg = null;
   function track(n, once) { try { window.DM && DM.track(n, once); } catch (e) {} }
   track('tool', true);
 
+  function getT() {
+    var o = { contrast: contrast.checked, protect: skin.value / 100 };
+    return mode === 'look' ? CM.makeLookTransform(frameStats, look, o) : CM.makeTransform(frameStats, refStats, o);
+  }
+  function ready() { return !!orig && (mode === 'look' ? !!look : !!refStats); }
+  function slug() { return mode === 'look' ? look.id : 'colour-match'; }
   function say(t, err) { statusEl.textContent = t; statusEl.className = 'cm-status' + (err ? ' err' : ''); }
 
   function load(file) {
@@ -315,7 +349,7 @@ footer a{color:#D6D6DA}
   function setRef(file) {
     load(file).then(function (im) {
       var d = draw(im, 256); refStats = CM.stats(d.ctx.getImageData(0, 0, d.canvas.width, d.canvas.height).data);
-      thumb($('img-ref'), $('drop-ref'), im); rebuild(true);
+      thumb($('img-ref'), $('drop-ref'), im); setMode('ref', null); rebuild(true);
     }).catch(function () { fail('reference'); });
   }
   function setFrame(file) {
@@ -332,15 +366,15 @@ footer a{color:#D6D6DA}
 
   // Full match, drawn through the same LUT you download
   function rebuild(heavy) {
-    if (!refStats || !orig) { say(refStats || orig ? 'Now choose the other picture.' : 'Choose both pictures to see the match.'); return; }
+    if (!ready()) { say(mode === 'look' ? 'Now add your frame or photo.' : (refStats || orig ? 'Now choose the other picture, or pick a look.' : 'Choose both pictures, or a look and your frame.')); return; }
     if (busy) { pending = heavy || pending; return; }
     busy = true;
     requestAnimationFrame(function () {
       try {
         if (heavy) {
-          var T = CM.makeTransform(frameStats, refStats, { contrast: contrast.checked });
-          lut = CM.buildLUT(T, 1, N);
+          lut = CM.buildLUT(getT(), 1, N);
           CM.applyLUT(lut, N, orig.data, full);
+          showPalette();
         }
         paint();
         work.classList.add('on'); say('Drag the line across the picture to compare. Then download your LUT.');
@@ -356,32 +390,112 @@ footer a{color:#D6D6DA}
 
   strength.addEventListener('input', function () { strengthOut.textContent = strength.value + '%'; if (full) { paint(); } });
   contrast.addEventListener('change', function () { rebuild(true); });
+  skin.addEventListener('input', function () { skinOut.textContent = skin.value + '%'; if (orig) rebuild(true); });
+
+  // studio looks
+  var SW = { 'dome-night': '#0F3A44,#3B4A52,#C9A27A', 'harmattan-gold': '#5A4A2A,#C79A4E,#F2D9A0', 'accra-teal': '#0E4A4C,#6E7A6A,#E8A15A',
+    'kente-pop': '#C8262B,#F2B705,#1F8A4C', 'lagoon-cool': '#173E5C,#5F8FA8,#CFE3EE', 'ash-mono': '#1E1E20,#77736F,#E8E2DA' };
+  var row = $('look-row');
+  CM.LOOKS.forEach(function (lk) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'cm-look'; b.setAttribute('aria-pressed', 'false'); b.dataset.id = lk.id;
+    b.innerHTML = '<i style="background:linear-gradient(135deg,' + SW[lk.id] + ')"></i>' + lk.name;
+    b.addEventListener('click', function () {
+      if (mode === 'look' && look === lk) { setMode('ref', null); } else { setMode('look', lk); }
+      rebuild(true);
+    });
+    row.appendChild(b);
+  });
+  function setMode(m, lk) {
+    mode = m; look = lk;
+    [].forEach.call(row.children, function (b) { b.setAttribute('aria-pressed', String(!!lk && b.dataset.id === lk.id)); });
+    $('drop-ref').style.opacity = m === 'look' ? '0.45' : '';
+    $('contrast-wrap').hidden = m === 'look';
+    if (m === 'ref' && !refStats && !orig) work.classList.remove('on');
+  }
+
+  // palette
+  function showPalette() {
+    var st = mode === 'look' ? CM.stats(full) : refStats, cols = CM.palette(st, 5), box = $('pal-sw');
+    $('pal-t').textContent = mode === 'look' ? 'Colours in your graded picture' : 'Colours in your reference';
+    box.innerHTML = '';
+    cols.forEach(function (c) {
+      var b = document.createElement('button'); b.type = 'button'; b.style.background = c.hex; b.setAttribute('aria-label', 'Copy colour ' + c.hex);
+      b.innerHTML = '<span>' + c.hex + '</span>';
+      b.addEventListener('click', function () {
+        var done = function () { b.firstChild.textContent = 'Copied'; setTimeout(function () { b.firstChild.textContent = c.hex; }, 1200); };
+        if (navigator.clipboard) navigator.clipboard.writeText(c.hex).then(done, done); else done();
+      });
+      box.appendChild(b);
+    });
+    $('pal').hidden = !cols.length;
+  }
+
+  // share card: 1080 x 1350 before/after
+  var logo = new Image(); logo.src = 'assets/img/logo-white.png';
+  $('share-card').addEventListener('click', function () {
+    if (!ready()) return;
+    var btn = this; btn.disabled = true;
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
+      var c = document.createElement('canvas'); c.width = 1080; c.height = 1350; var x = c.getContext('2d');
+      x.fillStyle = '#050507'; x.fillRect(0, 0, 1080, 1350);
+      var bx = 40, by = 40, bw = 1000, bh = 1000, s = Math.max(bw / W, bh / H), dw = W * s, dh = H * s, dx = bx + (bw - dw) / 2, dy = by + (bh - dh) / 2;
+      x.save(); x.beginPath(); x.roundRect ? x.roundRect(bx, by, bw, bh, 28) : x.rect(bx, by, bw, bh); x.clip();
+      x.drawImage(cvA, dx, dy, dw, dh);
+      x.save(); x.beginPath(); x.rect(bx, by, bw / 2, bh); x.clip(); x.drawImage(cvB, dx, dy, dw, dh); x.restore();
+      x.fillStyle = '#fff'; x.fillRect(bx + bw / 2 - 2, by, 4, bh);
+      x.font = '600 28px Inter, system-ui, sans-serif';
+      [['BEFORE', bx + 24, 'left'], ['AFTER', bx + bw - 24, 'right']].forEach(function (t) {
+        x.textAlign = t[2]; var w = x.measureText(t[0]).width + 32, px = t[2] === 'left' ? t[1] : t[1] - w;
+        x.fillStyle = 'rgba(0,0,0,.6)'; x.beginPath(); x.roundRect ? x.roundRect(px, by + 24, w, 52, 26) : x.rect(px, by + 24, w, 52); x.fill();
+        x.fillStyle = '#fff'; x.fillText(t[0], t[2] === 'left' ? px + 16 : px + w - 16, by + 61);
+      });
+      x.restore();
+      x.textAlign = 'left'; x.fillStyle = '#C3B1FF'; x.font = '600 30px Inter, system-ui, sans-serif';
+      x.fillText(mode === 'look' ? 'Look: ' + look.name : 'Colour matched', 40, 1112);
+      x.fillStyle = '#fff'; x.font = '600 54px Inter, system-ui, sans-serif'; x.fillText('Made with Colour Match', 40, 1180);
+      x.fillStyle = '#B9B9C2'; x.font = '400 30px Inter, system-ui, sans-serif'; x.fillText('Free at demarsivemedia.com/color-match', 40, 1232);
+      if (logo.complete && logo.naturalWidth) { var lh = 64, lw = logo.naturalWidth * lh / logo.naturalHeight; x.drawImage(logo, 1040 - lw, 1260 - lh, lw, lh); }
+      x.fillStyle = '#8E8E96'; x.font = '400 26px Inter, system-ui, sans-serif'; x.fillText('Demarsive Media', 40, 1290);
+      c.toBlob(function (blob) {
+        btn.disabled = false; if (!blob) return;
+        var name = 'demarsive-before-after-' + slug() + '.jpg', file = null;
+        try { file = new File([blob], name, { type: 'image/jpeg' }); } catch (e) {}
+        track('card');
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], text: 'Made with Colour Match: demarsivemedia.com/color-match' }).catch(function () {});
+        } else {
+          var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+          document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+          say('Before / after saved. Post it and tag us.');
+        }
+      }, 'image/jpeg', 0.9);
+    });
+  });
 
   $('download').addEventListener('click', function () {
-    if (!refStats || !orig) return;
-    var T = CM.makeTransform(frameStats, refStats, { contrast: contrast.checked });
-    var data = CM.toCube(CM.buildLUT(T, strength.value / 100, N), N, 'Demarsive Colour Match ' + strength.value + '%');
+    if (!ready()) return;
+    var title = (mode === 'look' ? 'Demarsive ' + look.name : 'Demarsive Colour Match') + ' ' + strength.value + '%';
+    var data = CM.toCube(CM.buildLUT(getT(), strength.value / 100, N), N, title);
     var blob = new Blob([data], { type: 'text/plain' }), a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'demarsive-colour-match-' + strength.value + '.cube';
+    a.href = URL.createObjectURL(blob); a.download = 'demarsive-' + slug() + '-' + strength.value + '.cube';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
     say('Downloaded. Follow the steps below to use it in your editor.');
     track('lut');
   });
 
   $('download-img').addEventListener('click', function () {
-    if (!refStats || !frameImg) return;
+    if (!ready() || !frameImg) return;
     var btn = this; btn.disabled = true; say('Making your full-size photo…');
     setTimeout(function () {
       try {
         var d = draw(frameImg, 4096), w = d.canvas.width, h = d.canvas.height;
         var px = d.ctx.getImageData(0, 0, w, h);
-        var T = CM.makeTransform(frameStats, refStats, { contrast: contrast.checked });
-        CM.applyLUT(CM.buildLUT(T, strength.value / 100, N), N, px.data, px.data);
+        CM.applyLUT(CM.buildLUT(getT(), strength.value / 100, N), N, px.data, px.data);
         d.ctx.putImageData(px, 0, 0);
         d.canvas.toBlob(function (blob) {
           btn.disabled = false;
           if (!blob) { say('That photo is too big for this device. Try a smaller one.', true); return; }
-          var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'demarsive-graded-' + strength.value + '.jpg';
+          var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'demarsive-' + slug() + '-' + strength.value + '.jpg';
           document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
           say('Photo downloaded (' + w + ' × ' + h + ').'); track('photo');
         }, 'image/jpeg', 0.92);
