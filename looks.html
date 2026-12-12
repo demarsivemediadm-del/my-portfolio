@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demarsive Looks Vol. 1: 12 LUTs for Resolve, Premiere, CapCut | Demarsive Media</title>
 <meta name="description" content="12 cinematic colour looks (.cube LUTs) from Demarsive Media in Accra. Skin-friendly. Works in DaVinci Resolve, Premiere Pro, CapCut desktop, Final Cut Pro and Photoshop.">
-<meta name="robots" content="noindex">
 <meta property="og:title" content="Demarsive Looks Vol. 1 | 12 LUTs">
 <meta property="og:description" content="12 skin-friendly colour looks for Resolve, Premiere, CapCut, Final Cut and Photoshop.">
 <meta property="og:image" content="https://demarsivemedia.com/assets/looks/labadi-dusk.jpg">
@@ -130,7 +129,8 @@ footer a{color:#D6D6DA}
 .lk-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,48px);align-items:center;padding:clamp(110px,10vw,150px) 0 0}
 .lk-hero h1{margin:8px 0 12px;font-size:clamp(40px,5.6vw,72px);font-weight:600;letter-spacing:-.025em;line-height:1.02}
 .lk-hero p.lead{margin:0;color:#D8D8DE;font-size:clamp(18px,1.8vw,21px)}
-.lk-price{display:flex;align-items:baseline;gap:12px;margin:22px 0 0}
+.lk-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:22px 0 0}
+.lk-price b{white-space:nowrap}
 .lk-price b{font-size:40px;font-weight:600;letter-spacing:-.02em}
 .lk-price span{color:#B9B9C2}
 .lk-buy{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 0}
@@ -175,11 +175,11 @@ footer a{color:#D6D6DA}
 <p class="lead">12 colour looks we use on real client work in Accra. Skin stays natural, so faces look right on every skin tone. Drop them on your footage and you are graded in one click.</p>
 <div class="lk-price" id="price-row" hidden><b id="price"></b><span id="price-note"></span></div>
 <div class="lk-buy">
-<a class="cm-btn" id="buy" href="#" hidden rel="noopener">Buy now</a>
+<a class="cm-btn" id="buy" href="#" hidden rel="noopener">Buy now · GHS 150</a>
 <a class="cm-btn alt" href="#preview">See every look</a>
 </div>
 <p class="lk-soon" id="soon">Launching very soon. <a href="/color-match#h-wait">Join the list</a> for the early-bird price.</p>
-<ul class="cm-chips" style="justify-content:flex-start;margin-top:18px"><li>12 .cube LUTs</li><li>Instant download</li><li>Use on client work</li></ul>
+<ul class="cm-chips" style="justify-content:flex-start;margin-top:18px"><li>12 .cube LUTs</li><li>Sent to your email and WhatsApp</li><li>Use on client work</li></ul>
 </div>
 <div class="lk-pack" aria-hidden="true">
 <img src="assets/looks/osu-neon.jpg" alt="" style="object-position:72% 50%"><img src="assets/looks/golden-coast.jpg" alt="" style="object-position:88% 50%"><img src="assets/looks/teal-and-clay.jpg" alt="">
@@ -216,7 +216,7 @@ footer a{color:#D6D6DA}
 <details><summary>Will it work on my phone?</summary><p>Use them in CapCut on your computer, DaVinci Resolve, Premiere, Final Cut or Photoshop. The CapCut phone app cannot load LUTs yet. On a phone, apps like VideoLUT can.</p></details>
 <details><summary>I shoot in log. Will they work?</summary><p>Convert your clip to Rec.709 first (most cameras give you a LUT for that), then add the look after it.</p></details>
 <details><summary>Can I pay from outside Ghana?</summary><p>Yes. Pay with Visa, Mastercard or Apple Pay from anywhere. Your bank converts the price for you. In Ghana you can also pay with mobile money.</p></details>
-<details><summary>How do I get the files?</summary><p>Right after payment you get the download. If anything goes wrong, WhatsApp us and we will sort it out.</p></details>
+<details><summary>How do I get the files?</summary><p>After you pay, we send the download to your email and WhatsApp. If it has not arrived within a few minutes, WhatsApp us on +233 24 803 7049 and we will sort it out.</p></details>
 </section>
 
 <section class="cm-sec cm-support" aria-labelledby="h-free">
@@ -231,9 +231,9 @@ footer a{color:#D6D6DA}
 (function () {
   'use strict';
   // Set these when the Paystack payment page is ready; the Buy button appears on its own.
-  var PAY_URL = '';
-  var PRICE = '';          // e.g. 'GHS 150'
-  var PRICE_NOTE = '';     // e.g. 'about $10 · one-time'
+  var PAY_URL = 'https://paystack.shop/pay/zumvj1lh-c';
+  var PRICE = 'GHS 150';
+  var PRICE_NOTE = 'one-time · pay with MoMo, card or Apple Pay';
   function $(id) { return document.getElementById(id); }
   if (PRICE) { $('price-row').hidden = false; $('price').textContent = PRICE; $('price-note').textContent = PRICE_NOTE; }
   if (PAY_URL) { var b = $('buy'); b.href = PAY_URL; b.hidden = false; $('soon').hidden = true;
