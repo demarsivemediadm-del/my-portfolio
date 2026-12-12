@@ -9,67 +9,114 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-html{background:#0B0B0E}
-body{margin:0;font-family:'Inter',system-ui,sans-serif;background:#0B0B0E;color:#F5F5F3;font-size:16px;line-height:1.5}
+:root{--bg:#09090C;--panel:#121218;--panel2:#17171F;--line:#24242E;--line2:#33333F;--text:#F4F4F6;--mute:#A3A3AE;--acc:#C3B1FF;--acc2:#8E6BFF;--ok:#7EE2A8;--warn:#FFC978;--bad:#FF9B92}
+html{background:var(--bg)}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
-a{color:#C3B1FF}
-h1{font-size:28px;letter-spacing:-.02em;margin:0}
-h2{font-size:22px;letter-spacing:-.01em;margin:0 0 4px}
-h3{font-size:17px;margin:0}
+a{color:var(--acc)}
+h1{font-size:19px;letter-spacing:-.01em;margin:0;font-weight:600}
+h2{font-size:19px;letter-spacing:-.01em;margin:0;font-weight:600}
+h3{font-size:16px;margin:0;font-weight:600}
 p{margin:0}
-.muted{color:#A9A9B2;font-size:14px}
-.wrap{max-width:980px;margin:0 auto;padding:20px 16px 96px}
-.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0 16px}
-.top img{height:34px}
+.muted{color:var(--mute);font-size:14px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 96px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:14px 0;margin-bottom:8px;background:rgba(9,9,12,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top img{height:30px}
 .top .sp{flex:1}
-.card{background:#16161B;border:1px solid #2A2A32;border-radius:18px;padding:18px;margin:0 0 14px}
+.top a.view{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);color:var(--text);text-decoration:none;font-weight:600;font-size:14px}
+.top a.view:hover{border-color:var(--acc)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 14px}
 .stack{display:flex;flex-direction:column;gap:12px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
 .row > *{flex:1 1 180px;min-width:0}
 .row > .fix{flex:0 0 auto}
-label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:500;color:#D8D8DE}
-label.check{flex-direction:row;align-items:center;gap:8px;min-height:44px}
-input,select,textarea{font:inherit;color:#F5F5F3;background:#0B0B0E;border:1px solid #3A3A44;border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
-input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;accent-color:#8E6BFF}
-input[type=file]{padding:8px}
+label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500;color:#CFCFD8}
+label.check{flex-direction:row;align-items:center;gap:8px;min-height:44px;font-size:14.5px}
+input,select,textarea{font:inherit;font-size:15px;color:var(--text);background:#0B0B10;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;min-height:44px;width:100%;transition:border-color .15s}
+input:hover,select:hover,textarea:hover{border-color:#4A4A58}
+input:focus,select:focus,textarea:focus{border-color:var(--acc2);outline:none}
+input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;accent-color:var(--acc2)}
+input[type=file]{padding:8px;cursor:pointer}
 textarea{min-height:120px;resize:vertical}
 textarea.tall{min-height:340px}
-button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #3A3A44;background:transparent;color:#F5F5F3;cursor:pointer}
-button.primary{background:#C3B1FF;color:#000;border-color:#C3B1FF}
-button.danger{border-color:#7A2B2B;color:#FFB4AB}
+button{font:inherit;font-size:14.5px;font-weight:600;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+button:hover{border-color:#55556A;background:#1D1D27}
+button:active{transform:scale(.98)}
+button.primary{background:var(--acc);color:#000;border-color:var(--acc)}
+button.primary:hover{background:#D4C7FF}
+button.danger{border-color:#5A2A2A;background:transparent;color:var(--bad)}
 button.danger.sure{background:#B3261E;color:#fff;border-color:#B3261E}
-button.small{min-height:44px;min-width:44px;padding:0 12px}
-button:disabled{opacity:.5;cursor:default}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8E6BFF;outline-offset:2px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}
-.tabs button{flex:none;white-space:nowrap}
-.tabs button[aria-selected=true]{background:#fff;color:#000;border-color:#fff}
-.item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #2A2A32}
-.item:first-child{border-top:0}
-.item img.th{width:76px;height:76px;object-fit:cover;border-radius:10px;background:#000;flex:none}
+button.small{min-height:40px;min-width:40px;padding:0 12px}
+button:disabled{opacity:.45;cursor:default;transform:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+/* layout: sidebar on wide screens, scrolling pill bar on phones */
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;align-items:start}
+.side{position:sticky;top:76px;display:flex;flex-direction:column;gap:4px}
+.side .grp{margin:14px 10px 6px;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6E6E7A}
+.side .grp:first-child{margin-top:4px}
+.tabs button{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid transparent;background:transparent;color:#C8C8D2;font-weight:500;text-align:left}
+.tabs button svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.tabs button:hover{background:var(--panel);color:#fff;border-color:transparent}
+.tabs button[aria-selected=true]{background:var(--panel2);color:#fff;border-color:var(--line2)}
+.tabs button[aria-selected=true] svg{stroke:var(--acc);opacity:1}
+.tabs .badge{margin-left:auto;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--warn);color:#000;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.pane-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 16px}
+.pane-head h2{font-size:26px;letter-spacing:-.02em}
+.pane-head p{margin-top:4px}
+.item{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:4px}
+.item img.th{width:72px;height:72px;object-fit:cover;border-radius:12px;background:#000;flex:none}
 .item .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
 .item .btns{display:flex;gap:6px;flex-wrap:wrap}
-#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:calc(100% - 24px);background:#fff;color:#000;font-weight:600;padding:12px 18px;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.5);display:none;z-index:50}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:calc(100% - 24px);background:#fff;color:#000;font-weight:600;padding:12px 18px;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.5);display:none;z-index:50}
 #toast.bad{background:#B3261E;color:#fff}
 #toast.show{display:block}
 [hidden]{display:none!important}
-.hint{background:#101014;border:1px dashed #3A3A44;border-radius:12px;padding:12px;font-size:14px;color:#C9C9D2}
+.hint{background:#0E0E14;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;color:#C9C9D2}
+.hint h2{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
 .hint code{background:#22222A;padding:1px 6px;border-radius:6px}
+#s-totals,#s-tool,#o-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+#s-list td:first-child{white-space:nowrap}
+#s-totals>*,#s-tool>*,#o-tiles>*{margin:0}
+#s-totals .hint,#s-tool .hint,.tile{background:linear-gradient(160deg,#17142A,#111118);border:1px solid #2A2540;border-radius:16px;padding:14px 16px}
+#s-totals .hint h2,#s-tool .hint h2,.tile b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;color:#fff;text-transform:none;margin:4px 0 0}
+.tile span{font-size:13.5px;color:var(--mute)}
+.tile small{display:block;font-size:12.5px;color:#7F7F8C;margin-top:2px}
+.todo{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.todo:first-child{border-top:0;padding-top:2px}
+.todo i{width:38px;height:38px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,201,120,.14);color:var(--warn);font-style:normal;font-weight:600}
+.todo i.ok{background:rgba(126,226,168,.12);color:var(--ok)}
+.todo div{flex:1;min-width:0}
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.quick button{min-height:56px;border-radius:14px;justify-content:flex-start;display:flex;align-items:center;gap:10px;padding:0 16px}
+.login-card{max-width:440px;margin:8vh auto 0}
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr);gap:0}
+  .side{position:sticky;top:60px;z-index:15;flex-direction:row;overflow-x:auto;gap:6px;padding:8px 0 12px;margin:0 0 6px;background:var(--bg);scrollbar-width:none;max-width:100%}
+  .side::-webkit-scrollbar{display:none}
+  .side .grp{display:none}
+  .tabs button{width:auto;flex:none;border-radius:999px;border-color:var(--line2);white-space:nowrap;padding:0 14px}
+  .tabs button svg{width:17px;height:17px}
+  .tabs .badge{margin-left:2px}
+  .pane-head h2{font-size:22px}
+  .card{padding:16px}
+  .top h1 .lg{display:none}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
     <img src="assets/img/logo-white.png" alt="">
-    <h1>Site admin</h1>
+    <h1>Admin<span class="lg"> · Demarsive Media</span></h1>
     <span class="sp"></span>
-    <a href="/" target="_blank" rel="noopener">View site</a>
+    <a class="view" href="/" target="_blank" rel="noopener">View site ↗</a>
     <button type="button" id="logout" hidden>Log out</button>
   </div>
 
   <div id="v-loading" class="card">Loading…</div>
 
-  <form id="v-login" class="card stack" hidden>
+  <form id="v-login" class="card stack login-card" hidden>
     <h2>Log in</h2>
     <p class="muted">Only the site owner's account can make changes.</p>
     <label>Email <input type="email" id="email" autocomplete="username" required></label>
@@ -82,7 +129,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     <p id="login-msg" class="muted" role="status"></p>
   </form>
 
-  <form id="v-newpass" class="card stack" hidden>
+  <form id="v-newpass" class="card stack login-card" hidden>
     <h2>Choose a new password</h2>
     <label>New password (8 characters or more) <input type="password" id="newpass" autocomplete="new-password" minlength="8" required></label>
     <div class="row"><button type="submit" class="primary fix">Save password</button></div>
@@ -94,17 +141,28 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
 
   <div id="v-app" hidden>
-    <div class="tabs" role="tablist">
-      <button type="button" role="tab" data-tab="gallery" aria-selected="true">Gallery</button>
-      <button type="button" role="tab" data-tab="posts" aria-selected="false">Blog</button>
-      <button type="button" role="tab" data-tab="packages" aria-selected="false">Packages</button>
-      <button type="button" role="tab" data-tab="reviews" aria-selected="false">Reviews</button>
-      <button type="button" role="tab" data-tab="comments" aria-selected="false">Comments</button>
-      <button type="button" role="tab" data-tab="home" aria-selected="false">Home page</button>
-      <button type="button" role="tab" data-tab="stats" aria-selected="false">Visitors</button>
-    </div>
+<div class="app">
+    <nav class="side tabs" role="tablist" aria-label="Admin sections">
+      <p class="grp">Start</p><button type="button" role="tab" data-tab="overview" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Overview</span></button><p class="grp">Your work</p><button type="button" role="tab" data-tab="gallery" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>Gallery</span></button><button type="button" role="tab" data-tab="home" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Home page</span></button><p class="grp">Content</p><button type="button" role="tab" data-tab="posts" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg><span>Blog</span></button><button type="button" role="tab" data-tab="packages" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 9-9-9 9-9h6a2 2 0 0 1 2 2z"/><circle cx="15.5" cy="7.5" r="1.3"/></svg><span>Packages</span></button><p class="grp">People</p><button type="button" role="tab" data-tab="reviews" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Reviews</span><span class="badge" id="b-reviews" hidden></span></button><button type="button" role="tab" data-tab="comments" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Comments</span><span class="badge" id="b-comments" hidden></span></button><p class="grp">Numbers</p><button type="button" role="tab" data-tab="stats" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Stats</span></button>
+    </nav>
+    <div class="panes">
+    <section id="t-overview">
+      <div class="pane-head"><div><h2 id="o-hello">Welcome back</h2><p class="muted">Here is how the site is doing and what needs you.</p></div></div>
+      <div id="o-tiles" style="margin-bottom:14px"></div>
+      <div class="card"><h2 style="margin-bottom:6px">Needs your attention</h2><div id="o-todo"><p class="muted">Checking…</p></div></div>
+      <div class="card"><h2 style="margin-bottom:12px">Quick actions</h2>
+        <div class="quick">
+          <button type="button" data-go="gallery">＋ Add new work</button>
+          <button type="button" data-go="posts" data-new="p-new">✎ Write a blog post</button>
+          <button type="button" data-go="home">⟳ Change a home video</button>
+          <button type="button" data-go="reviews" data-new="r-new">★ Add a review</button>
+        </div>
+      </div>
+    </section>
 
-    <section id="t-gallery">
+
+    <section id="t-gallery" hidden>
+      <div class="pane-head"><div><h2>Gallery</h2><p class="muted">Your work on the Work page. Upload, reorder or remove pieces.</p></div></div>
       <form id="g-add" class="card stack">
         <h2>Add work</h2>
         <div class="row">
@@ -128,6 +186,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     </section>
 
     <section id="t-posts" hidden>
+      <div class="pane-head"><div><h2>Blog</h2><p class="muted">Posts and events on the Blog section.</p></div></div>
       <div class="card stack">
         <div class="row"><h2>Blog posts and events</h2><button type="button" class="primary fix" id="p-new">New post</button></div>
         <div id="p-list"></div>
@@ -158,11 +217,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     </section>
 
     <section id="t-packages" hidden>
+      <div class="pane-head"><div><h2>Packages</h2><p class="muted">Prices and details shown in Packages.</p></div></div>
       <p class="muted" style="margin:0 0 12px">Visitors in Ghana see the Ghana price. Everyone else sees the international price. Type prices exactly as they should appear, for example GH₵3,000 or $650.</p>
       <div id="k-list"></div>
     </section>
 
     <section id="t-comments" hidden>
+      <div class="pane-head"><div><h2>Comments</h2><p class="muted">What visitors write under your blog posts.</p></div></div>
       <div class="card stack">
         <h2>Blog comments</h2>
         <p class="muted">New comments show on the site straight away. Any with rude words or links are held here until you approve them. Use Hide or Delete to take one down.</p>
@@ -171,6 +232,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     </section>
 
     <section id="t-stats" hidden>
+      <div class="pane-head"><div><h2>Stats</h2><p class="muted">Visits, messages and free-tool use.</p></div></div>
       <div class="card stack">
         <h2>Visitors, last 30 days</h2>
         <p class="muted">A visit is counted once each time someone opens the site. WhatsApp taps and contact messages show how many visitors reached out. Counting started on 15 November 2026.</p>
@@ -188,17 +250,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     </section>
 
     <section id="t-home" hidden>
+      <div class="pane-head"><div><h2>Home page</h2><p class="muted">Swap the pictures and videos on the home page.</p></div></div>
       <p class="muted" style="margin:0 0 12px">Swap any picture or video on the home page. Use the same shape as the one you are replacing (tall for tall, wide for wide) so it fits. Videos must be MP4 and under 50 MB; shorter and smaller plays smoother on phones.</p>
       <div id="h-list"></div>
     </section>
 
     <section id="t-reviews" hidden>
+      <div class="pane-head"><div><h2>Reviews</h2><p class="muted">Client words shown on the site.</p></div></div>
       <div class="card stack">
         <div class="row"><h2>Client reviews</h2><button type="button" class="primary fix" id="r-new">Add review</button></div>
         <p class="muted">Only show words a real client sent you. Reviews sent through the site arrive hidden, marked "Sent through the site". Tick "Show on the site" and Save to publish one.</p>
         <div id="r-list"></div>
       </div>
     </section>
+    </div>
+    </div>
   </div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -414,7 +480,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
   // ---------- reviews ----------
   var revs = [];
-  function loadReviews() { return sb.from('reviews').select('*').order('sort').order('id').then(function (r) { revs = check(r); drawReviews(); }); }
+  function loadReviews() { return sb.from('reviews').select('*').order('sort').order('id').then(function (r) { revs = check(r); setBadge('b-reviews', revs.filter(function (v) { return !v.published && v.submitted; }).length); drawReviews(); }); }
   function reviewForm(v, i) {
     var name = el('input', { type: 'text', value: v ? v.name : '', required: true }), role = el('input', { type: 'text', value: v ? v.role : '', placeholder: 'Company or what you did for them' });
     var quote = el('textarea', { value: v ? v.quote : '', required: true }), pub = el('input', { type: 'checkbox', checked: v ? v.published : true });
@@ -478,6 +544,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   function loadComments() {
     return sb.from('comments').select('*, posts(title)').order('approved').order('created_at', { ascending: false }).then(function (r) {
       var rows = check(r), list = $('c-list'); list.innerHTML = '';
+      setBadge('b-comments', rows.filter(function (c) { return !c.approved; }).length);
       if (!rows.length) list.appendChild(el('p', { class: 'muted', text: 'No comments yet.' }));
       rows.forEach(function (c) {
         var ok = el('button', { type: 'button', class: c.approved ? '' : 'primary', text: c.approved ? 'Hide' : 'Approve' });
@@ -540,12 +607,43 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   }
 
   // ---------- tabs ----------
-  var loaders = { gallery: loadGallery, posts: loadPosts, packages: loadPackages, reviews: loadReviews, home: loadHome, comments: loadComments, stats: loadStats };
-  [].forEach.call(document.querySelectorAll('[data-tab]'), function (b) {
-    b.addEventListener('click', function () {
-      [].forEach.call(document.querySelectorAll('[data-tab]'), function (o) { o.setAttribute('aria-selected', o === b ? 'true' : 'false'); $('t-' + o.dataset.tab).hidden = o !== b; });
-      loaders[b.dataset.tab]().catch(fail);
+  function loadOverview() {
+    var h = new Date().getHours(); $('o-hello').textContent = (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + ', Augustine';
+    var d7 = new Date(Date.now() - 6 * 864e5).toISOString().slice(0, 10), d30 = new Date(Date.now() - 29 * 864e5).toISOString().slice(0, 10);
+    return Promise.all([
+      sb.from('site_events').select('*').gte('day', d30),
+      sb.from('comments').select('id', { count: 'exact', head: true }).eq('approved', false),
+      sb.from('reviews').select('id', { count: 'exact', head: true }).eq('published', false).eq('submitted', true),
+      sb.from('pack_waitlist').select('id', { count: 'exact', head: true })
+    ]).then(function (res) {
+      var ev = check(res[0]), held = res[1].count || 0, waitRev = res[2].count || 0, waitPack = res[3].count || 0, w = {}, m = {};
+      ev.forEach(function (x) { m[x.name] = (m[x.name] || 0) + x.n; if (x.day >= d7) w[x.name] = (w[x.name] || 0) + x.n; });
+      var tl = $('o-tiles'); tl.innerHTML = '';
+      [['Visits', w.visit, m.visit || 0], ['WhatsApp taps', w.whatsapp, m.whatsapp || 0], ['Contact messages', w.contact, m.contact || 0],
+       ['Free tool uses', (w.tool || 0) + (w.utool || 0), (m.tool || 0) + (m.utool || 0)], ['Waiting for the pack', waitPack, null]].forEach(function (t) {
+        tl.appendChild(el('div', { class: 'tile' }, [el('span', { text: t[0] }), el('b', { text: String(t[1] || 0) }), el('small', { text: t[2] === null ? 'in total' : 'last 7 days · ' + t[2] + ' in 30' })]));
+      });
+      setBadge('b-comments', held); setBadge('b-reviews', waitRev);
+      var td = $('o-todo'); td.innerHTML = '';
+      function todo(n, text, sub, tab) {
+        var b = el('button', { type: 'button', text: 'Open' }); b.addEventListener('click', function () { selectTab(tab); });
+        td.appendChild(el('div', { class: 'todo' }, [el('i', { text: String(n) }), el('div', {}, [el('h3', { text: text }), el('p', { class: 'muted', text: sub })]), b]));
+      }
+      if (held) todo(held, held === 1 ? '1 comment is waiting for you' : held + ' comments are waiting for you', 'Held because of rude words or links. Approve or delete.', 'comments');
+      if (waitRev) todo(waitRev, waitRev === 1 ? '1 review sent through the site' : waitRev + ' reviews sent through the site', 'Check it is real, then show it on the site.', 'reviews');
+      if (!held && !waitRev) td.appendChild(el('div', { class: 'todo' }, [el('i', { class: 'ok', text: '✓' }), el('div', {}, [el('h3', { text: 'All caught up' }), el('p', { class: 'muted', text: 'No comments or reviews are waiting.' })])]));
     });
+  }
+  function setBadge(id, n) { var b = $(id); if (!b) return; b.textContent = n; b.hidden = !n; }
+  function selectTab(name) {
+    [].forEach.call(document.querySelectorAll('[data-tab]'), function (o) { var on = o.dataset.tab === name; o.setAttribute('aria-selected', on ? 'true' : 'false'); $('t-' + o.dataset.tab).hidden = !on; });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return loaders[name]().catch(fail);
+  }
+  var loaders = { overview: loadOverview, gallery: loadGallery, posts: loadPosts, packages: loadPackages, reviews: loadReviews, home: loadHome, comments: loadComments, stats: loadStats };
+  [].forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.addEventListener('click', function () { selectTab(b.dataset.tab); }); });
+  [].forEach.call(document.querySelectorAll('[data-go]'), function (b) {
+    b.addEventListener('click', function () { var nw = b.dataset.new; selectTab(b.dataset.go).then(function () { if (nw && $(nw)) $(nw).click(); }); });
   });
 
   // ---------- login ----------
@@ -558,7 +656,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     started = session.user.id;
     sb.rpc('is_admin').then(function (r) {
       if (!check(r)) return view('v-denied');
-      view('v-app'); return loadGallery();
+      view('v-app'); return selectTab('overview');
     }).catch(function (e) { started = null; view('v-login'); fail(e); });
   }
   sb.auth.onAuthStateChange(function (event, session) {
