@@ -237,8 +237,34 @@ a{color:#5B2FD0}a:hover{color:#3F1FA0}
 <div style="font-size: 19px; font-weight: 600; color: #5B2FD0">Shop</div>
 <h2 style="font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; margin: 0; font-size: clamp(40px, 5.2vw, 76px); text-align: center">Learn it. Use it. Make it yours.</h2>
 <p style="margin: 0; font-size: clamp(19px, 1.9vw, 27px); color: #55555B; line-height: 1.3; text-align: center; max-width: 720px">Courses, templates and resources from the studio. Some are free.</p>
-<a href="/color-match" style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: 560px; margin: 22px auto 0; padding: 28px 30px; border-radius: 26px; background: linear-gradient(150deg,#0B0818,#2A1A66 70%,#5B2FD0); color: #FFFFFF; text-decoration: none; text-align: left; box-shadow: 0 18px 50px rgba(91,47,208,.28)"><span style="font-size: 15px; font-weight: 600; color: #C3B1FF">Free tool <span style="display: inline-block; margin-left: 6px; padding: 2px 9px; border-radius: 999px; background: #C3B1FF; color: #000; font-size: 12px; letter-spacing: .04em; text-transform: uppercase">Beta</span></span><span style="font-size: clamp(26px,3.2vw,34px); font-weight: 600; line-height: 1.1; letter-spacing: -.02em">Colour Match</span><span style="font-size: 18px; color: #E4DDFF">Match your footage to any look and download a LUT for DaVinci Resolve. Runs on your device. Nothing is uploaded.</span><span style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; margin-top: 8px; border-radius: 999px; background: #FFFFFF; color: #111113; font-size: 17px; font-weight: 600">Try it free &rsaquo;</span></a>
-<p style="margin: 16px 0 0; font-size: 17px; color: #55555B; text-align: center">More resources are on the way. <a href="https://wa.me/233248037049" style="color: #5B2FD0; font-weight: 600">Tell us on WhatsApp</a> what you would like.</p>
+<style>
+.tl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:1080px;margin:26px auto 0;text-align:left}
+.tl-card{position:relative;display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:#09070F;color:#fff;text-decoration:none;box-shadow:0 24px 60px rgba(40,20,110,.28),0 0 0 1px rgba(195,177,255,.18);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.tl-card:hover{transform:translateY(-6px);box-shadow:0 34px 80px rgba(91,47,208,.42),0 0 0 1px rgba(195,177,255,.45)}
+.tl-card:focus-visible{outline:3px solid #8E6BFF;outline-offset:4px}
+.tl-vis{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.tl-vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tl-after{clip-path:inset(0 0 0 50%);animation:tlwipe 6s ease-in-out infinite}
+.tl-line{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 18px rgba(255,255,255,.8);animation:tlline 6s ease-in-out infinite}
+.tl-line::after{content:"";position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+@keyframes tlwipe{0%,100%{clip-path:inset(0 0 0 22%)}50%{clip-path:inset(0 0 0 78%)}}
+@keyframes tlline{0%,100%{left:22%}50%{left:78%}}
+.tl-tag{position:absolute;top:14px;padding:5px 11px;border-radius:999px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.tl-tag.l{left:14px}.tl-tag.r{right:14px}
+.tl-flat{filter:saturate(.35) contrast(.78) brightness(1.08)}
+.tl-pix{filter:blur(1.2px) saturate(.9)}
+.tl-body{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:24px 26px 26px;background:radial-gradient(120% 140% at 100% 0%,rgba(91,47,208,.55),rgba(9,7,15,0) 60%)}
+.tl-chips{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:#C3B1FF}
+.tl-beta{padding:2px 9px;border-radius:999px;background:#C3B1FF;color:#000;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.tl-new{padding:2px 9px;border-radius:999px;background:#FFFFFF;color:#000;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.tl-body h3{margin:2px 0 0;font-size:clamp(26px,2.6vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.08}
+.tl-body p{margin:0;font-size:17px;line-height:1.45;color:#D9D3F2}
+.tl-cta{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;margin-top:10px;border-radius:999px;background:#fff;color:#0B0818;font-size:16.5px;font-weight:600;transition:gap .25s}
+.tl-card:hover .tl-cta{gap:14px}
+@media (max-width:760px){.tl-grid{grid-template-columns:1fr;gap:16px}.tl-body{padding:20px 20px 22px}}
+@media (prefers-reduced-motion:reduce){.tl-after,.tl-line{animation:none}.tl-card{transition:none}}
+</style><div class="tl-grid"><a class="tl-card" href="/color-match"><div class="tl-vis"><img loading="lazy" decoding="async" class="tl-flat" src="assets/img/tool-cm.jpg" alt="" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="tl-after" src="assets/img/tool-cm.jpg" alt="Market scene, graded" loading="lazy" decoding="async"><span class="tl-line" aria-hidden="true"></span><span class="tl-tag l">Before</span><span class="tl-tag r">After</span></div><div class="tl-body"><span class="tl-chips">Free tool <span class="tl-beta">Beta</span></span><h3>Colour Match</h3><p>Give your footage the look of any photo you love. Get a LUT for DaVinci Resolve, Premiere, CapCut or Photoshop.</p><span class="tl-cta">Match my colours <b aria-hidden="true">&rarr;</b></span></div></a><a class="tl-card" href="/upscale"><div class="tl-vis"><img loading="lazy" decoding="async" class="tl-pix" src="assets/img/tool-up-lo.jpg" alt="" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="tl-after" src="assets/img/tool-up.jpg" alt="Portrait, sharpened" loading="lazy" decoding="async"><span class="tl-line" aria-hidden="true"></span><span class="tl-tag l">Before</span><span class="tl-tag r">After</span></div><div class="tl-body"><span class="tl-chips">Free tool <span class="tl-beta">Beta</span><span class="tl-new">New</span></span><h3>Sharpen &amp; Upscale</h3><p>Turn small or blurry photos into big, crisp ones with AI. Up to 4&times; bigger, on your own device.</p><span class="tl-cta">Sharpen a photo <b aria-hidden="true">&rarr;</b></span></div></a></div>
+<p style="margin: 22px 0 0; font-size: 17px; color: #55555B; text-align: center">Both run on your device. Nothing is uploaded. More tools are on the way: <a href="https://wa.me/233248037049" style="color: #5B2FD0; font-weight: 600">tell us on WhatsApp</a> what you would like.</p>
 </section>
 
 <section id="studio" style="background: #F4F4F2; padding: clamp(56px, 7vw, 96px) clamp(20px, 5vw, 72px); display: flex; flex-direction: column; align-items: center; gap: clamp(40px, 5vw, 64px); margin-bottom: 12px">

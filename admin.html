@@ -178,8 +178,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         <div id="s-list" style="overflow-x:auto"></div>
       </div>
       <div class="card stack">
-        <h2>Colour Match</h2>
-        <p class="muted">How people use the free tool at /color-match. Counting started on 12 December 2026.</p>
+        <h2>Free tools</h2>
+        <p class="muted">How people use Colour Match (/color-match) and Sharpen &amp; Upscale (/upscale). Counting started on 12 December 2026.</p>
         <div id="s-tool" class="row"></div>
         <h2>Waiting for the pack</h2>
         <p class="muted">People who asked to hear first when the paid pack is ready. Message them when it launches.</p>
@@ -496,14 +496,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   function loadStats() {
     var since = new Date(Date.now() - 29 * 864e5).toISOString().slice(0, 10);
     return sb.from('site_events').select('*').gte('day', since).order('day', { ascending: false }).then(function (r) {
-      var rows = check(r), days = {}, tot = { visit: 0, gallery: 0, whatsapp: 0, contact: 0, tool: 0, lut: 0, photo: 0, card: 0 };
+      var rows = check(r), days = {}, tot = { visit: 0, gallery: 0, whatsapp: 0, contact: 0, tool: 0, lut: 0, photo: 0, card: 0, utool: 0, urun: 0, udl: 0 };
       rows.forEach(function (x) { (days[x.day] = days[x.day] || {})[x.name] = x.n; if (x.name in tot) tot[x.name] += x.n; });
       var totals = $('s-totals'); totals.innerHTML = '';
       [['Visits', tot.visit], ['Gallery opens', tot.gallery], ['WhatsApp taps', tot.whatsapp], ['Contact messages', tot.contact]].forEach(function (t) {
         totals.appendChild(el('div', { class: 'hint' }, [el('p', { class: 'muted', text: t[0] }), el('h2', { text: String(t[1]) })]));
       });
       var tl = $('s-tool'); tl.innerHTML = '';
-      [['Tool opens', tot.tool], ['LUT downloads', tot.lut], ['Photo downloads', tot.photo], ['Before/after shares', tot.card]].forEach(function (t) {
+      [['Tool opens', tot.tool], ['LUT downloads', tot.lut], ['Photo downloads', tot.photo], ['Before/after shares', tot.card], ['Upscale opens', tot.utool], ['Photos enhanced', tot.urun], ['Upscale downloads', tot.udl]].forEach(function (t) {
         tl.appendChild(el('div', { class: 'hint' }, [el('p', { class: 'muted', text: t[0] }), el('h2', { text: String(t[1]) })]));
       });
       loadWaitlist();

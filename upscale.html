@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI photo sharpener and upscaler | Demarsive Media</title>
+<meta name="description" content="Make small or blurry photos bigger and sharper with AI, free. Upscale 2x or 4x or sharpen at the same size. Runs on your own device. Nothing is uploaded.">
+<meta property="og:title" content="Free AI Sharpen &amp; Upscale | Demarsive Media">
+<meta property="og:description" content="Make small or blurry photos bigger and sharper. Runs on your device. Nothing is uploaded.">
+<meta property="og:image" content="https://demarsivemedia.com/assets/img/blog-demarsive.jpg">
+<meta property="og:url" content="https://demarsivemedia.com/upscale">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://demarsivemedia.com/upscale">
+<link rel="icon" href="assets/img/logo-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Demarsive Sharpen & Upscale","url":"https://demarsivemedia.com/upscale","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Organization","name":"Demarsive Media","url":"https://demarsivemedia.com/"}}</script>
+<style>
+html{background:#050507}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;background:#050507;color:#FFFFFF;font-size:17px;line-height:1.5}
+a{color:#C3B1FF}
+button,input{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible,.cm-drop:focus-within{outline:3px solid #8E6BFF;outline-offset:3px}
+.g-navwrap{position:sticky;top:12px;z-index:10;height:0}
+.g-nav{margin:0 auto;width:fit-content;max-width:calc(100% - 24px);box-sizing:border-box;background:rgba(17,17,19,.78);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 36px rgba(0,0,0,.22);border-radius:28px;display:flex;align-items:center;gap:0 26px;padding:2px 24px;font-size:14px;white-space:nowrap}
+.g-nav a{color:#D6D6DA;text-decoration:none;padding:14px 0}
+.g-nav a.g-brand{color:#F5F5F3;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:10px;padding:9px 0}
+.g-nav a.g-wa{color:#FFFFFF;font-weight:600}
+main{max-width:1100px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+.cm-head{padding:clamp(120px,11vw,160px) 0 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.cm-beta{display:inline-block;vertical-align:middle;margin-left:.2em;padding:.18em .5em;border-radius:999px;background:#C3B1FF;color:#000;font-size:.26em;font-weight:600;letter-spacing:.04em;text-transform:uppercase;transform:translateY(-.35em)}
+.cm-eyebrow{font-size:16px;font-weight:600;color:#C3B1FF}
+.cm-head h1{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.05;font-size:clamp(40px,6.2vw,84px)}
+.cm-head p{margin:0;color:#D8D8DE;font-size:clamp(19px,1.9vw,23px);max-width:680px}
+.cm-chips{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:6px 0 0;padding:0;list-style:none;color:#B9B9C2;font-size:15px}
+.cm-chips li::before{content:"✓ ";color:#C3B1FF}
+.cm-card{margin:36px 0 0;padding:clamp(18px,3vw,32px);border-radius:28px;background:linear-gradient(160deg,#14102A,#0B0818 60%);border:1px solid rgba(195,177,255,.22)}
+.cm-drops{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cm-drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:200px;padding:18px;border-radius:20px;border:2px dashed rgba(195,177,255,.45);background:rgba(255,255,255,.03);text-align:center;cursor:pointer;overflow:hidden;transition:border-color .2s,background .2s}
+.cm-drop:hover,.cm-drop.over{border-color:#C3B1FF;background:rgba(195,177,255,.09)}
+.cm-drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.cm-step{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#C3B1FF}
+.cm-drop strong{font-size:21px;font-weight:600}
+.cm-drop span.cm-hint{color:#B9B9C2;font-size:15px;max-width:260px}
+.cm-drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.cm-drop.has img{display:block}
+.cm-drop.has .cm-txt{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:26px 12px 12px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.82));display:flex;flex-direction:column;align-items:center}
+.cm-drop.has .cm-hint{display:none}
+.cm-drop.has strong{font-size:16px}
+.cm-txt{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cm-status{min-height:26px;margin:14px 0 0;text-align:center;color:#D8D8DE;font-size:16px}
+.cm-status.err{color:#FF9B9B}
+.cm-work{display:none;margin-top:8px}
+.cm-work.on{display:block}
+.cm-cmp{position:relative;width:100%;border-radius:18px;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize}
+.cm-cmp canvas{display:block;width:100%;height:auto}
+.cm-cmp canvas.cm-before{position:absolute;left:0;top:0;clip-path:inset(0 50% 0 0)}
+.cm-bar{position:absolute;top:0;bottom:0;left:50%;width:44px;margin-left:-22px;display:flex;align-items:center;justify-content:center;cursor:ew-resize}
+.cm-bar::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.6)}
+.cm-knob{position:relative;width:40px;height:40px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+.cm-tag{position:absolute;top:12px;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:13px;font-weight:600;pointer-events:none}
+.cm-tag.l{left:12px}.cm-tag.r{right:12px}
+.cm-ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center;margin-top:20px}
+.cm-ctl label{display:block}
+.cm-lab{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}
+.cm-lab output{color:#C3B1FF}
+input[type=range]{width:100%;height:44px;margin:0;background:transparent;accent-color:#C3B1FF}
+.cm-chk{display:flex;gap:10px;align-items:flex-start;color:#D8D8DE;font-size:15px;line-height:1.35;cursor:pointer}
+.cm-chk input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#C3B1FF}
+.cm-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:999px;border:0;font-weight:600;font-size:18px;text-decoration:none;cursor:pointer;background:#C3B1FF;color:#000}
+.cm-btn:hover{background:#D5C8FF}
+.cm-btn.alt{background:transparent;color:#fff;border:1px solid #C3B1FF}
+.cm-btn.alt:hover{background:rgba(195,177,255,.14)}
+.cm-btn[disabled]{opacity:.45;cursor:not-allowed}
+.cm-note{margin:10px 0 0;color:#A9A9B2;font-size:14.5px}
+.cm-sec{margin:clamp(48px,6vw,84px) 0 0}
+.cm-sec h2{margin:0 0 6px;font-weight:600;letter-spacing:-.02em;font-size:clamp(28px,3.4vw,44px);line-height:1.1}
+.cm-sec>p{margin:0 0 20px;color:#D8D8DE}
+.cm-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:0;padding:0;list-style:none;counter-reset:s}
+.cm-steps li{counter-increment:s;padding:20px;border-radius:20px;background:#0E0E12;border:1px solid rgba(255,255,255,.09);color:#D8D8DE}
+.cm-steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin-bottom:12px;border-radius:50%;background:#C3B1FF;color:#000;font-weight:600}
+.cm-steps b{color:#fff}
+.cm-steps code,.cm-box code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px;font-size:14px;word-break:break-all}
+.cm-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 0 6px;scrollbar-width:none}
+.cm-tabs::-webkit-scrollbar{display:none}
+.cm-tabs button{flex:none;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:#0E0E12;color:#D8D8DE;font-weight:600;font-size:16px;cursor:pointer}
+.cm-tabs button:hover{border-color:#C3B1FF;color:#fff}
+.cm-tabs button[aria-selected=true]{background:#C3B1FF;border-color:#C3B1FF;color:#000}
+.cm-panel[hidden]{display:none}
+.cm-dls{display:flex;flex-direction:column;gap:10px}
+.cm-wait{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;padding:clamp(24px,4vw,40px);border-radius:28px;background:#0E0E12;border:1px solid rgba(195,177,255,.22)}
+.cm-wait h2{margin:6px 0 10px}
+.cm-wait p{margin:0;color:#D8D8DE}
+.cm-form{display:flex;flex-direction:column;gap:12px}
+.cm-form label span{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.cm-form input{box-sizing:border-box;width:100%;min-height:52px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:#050507;color:#fff;font-size:17px}
+.cm-form input:focus{border-color:#C3B1FF}
+.cm-form .cm-btn{width:100%}
+.cm-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cm-ok{color:#B9F5C8!important}.cm-bad{color:#FF9B9B!important}
+.cm-looks{margin:18px 0 0}
+.cm-looks-t{margin:0 0 10px;color:#D8D8DE;font-size:15px;text-align:center}
+.cm-look-row{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none;justify-content:safe center}
+.cm-look-row::-webkit-scrollbar{display:none}
+.cm-look{flex:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px 0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:#0E0E12;color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.cm-look i{width:36px;height:36px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.25)}
+.cm-look:hover{border-color:#C3B1FF}
+.cm-look[aria-pressed=true]{background:#C3B1FF;color:#000;border-color:#C3B1FF}
+.cm-sliders{display:flex;flex-direction:column;gap:6px}
+.cm-hint2{margin:0;color:#A9A9B2;font-size:14px;line-height:1.4}
+.cm-pal{margin-top:22px}
+.cm-sw{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:4px 0 8px}
+.cm-sw button{display:flex;flex-direction:column;justify-content:flex-end;min-height:84px;padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,.15);cursor:pointer;font:600 13px Inter,system-ui,sans-serif;text-align:left}
+.cm-sw span{background:rgba(0,0,0,.55);color:#fff;padding:3px 6px;border-radius:6px;width:max-content;max-width:100%;overflow:hidden}
+.cm-box{margin-top:14px;padding:18px 20px;border-radius:18px;background:#0E0E12;border:1px solid rgba(255,255,255,.09);color:#D8D8DE;font-size:16px}
+.cm-box b{color:#fff}
+.cm-support{padding:clamp(24px,4vw,40px);border-radius:28px;background:linear-gradient(135deg,#1B1036,#3B1E8F 70%,#5B2FD0);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.cm-support h2{margin:0}
+.cm-support p{margin:0;color:#E4DDFF;max-width:560px}
+.cm-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}
+.cm-support .cm-btn:not(.alt){background:#fff}
+footer{padding:56px 20px 64px;text-align:center;color:#A9A9B2;font-size:15px}
+footer a{color:#D6D6DA}
+.cm-dl[hidden]{display:none}
+@media (max-width:820px){.g-nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(17,17,19,.95);gap:0 16px;padding:2px 18px}.g-nav .g-opt{display:none}.cm-ctl{grid-template-columns:1fr}.cm-look-row{justify-content:flex-start}.cm-wait{grid-template-columns:1fr}.cm-btn.cm-dl{width:100%}}
+@media (max-width:560px){.cm-sw{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.cm-sw button{min-height:64px;padding:5px;font-size:11px}.cm-sw span{padding:2px 4px}.cm-drops{gap:10px}.cm-drop{min-height:170px;padding:12px}.cm-drop strong{font-size:18px}.cm-drop .cm-hint{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.cm-drop{transition:none}}
+[hidden]{display:none!important}
+.up-drop{min-height:230px}
+.up-modes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 0}
+.up-modes button{min-height:52px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:#0E0E12;color:#fff;font-weight:600;font-size:16px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;line-height:1.15}
+.up-modes button small{font-weight:400;font-size:12.5px;color:#A9A9B2}
+.up-modes button[aria-pressed=true]{background:#C3B1FF;border-color:#C3B1FF;color:#000}
+.up-modes button[aria-pressed=true] small{color:#2A2340}
+.up-go{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0 0}
+.up-size{margin:10px 0 0;text-align:center;color:#B9B9C2;font-size:15px}
+.up-prog{height:10px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:16px auto 0;max-width:520px;display:none}
+.up-prog.on{display:block}
+.up-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8E6BFF,#C3B1FF);transition:width .25s}
+.up-view{display:flex;justify-content:center;gap:8px;margin:12px 0 0}
+.up-view button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#D8D8DE;font-weight:600;cursor:pointer}
+.up-view button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.cm-cmp canvas{image-rendering:auto}
+</style>
+</head>
+<body>
+<div class="g-navwrap"><header class="g-nav">
+<a class="g-brand" href="/"><img src="assets/img/logo-white.png" alt="" style="height:30px;width:auto;display:block">Demarsive Media</a>
+<a href="/">Home</a>
+<a class="g-opt" href="/#shop">Shop</a>
+<a class="g-opt" href="/gallery">Work</a>
+<a class="g-wa" href="https://wa.me/233248037049">WhatsApp</a>
+</header></div>
+
+<main>
+<div class="cm-head">
+<span class="cm-eyebrow">Free tool from the studio · improving every week</span>
+<h1>Sharpen &amp; Upscale <span class="cm-beta">Beta</span></h1>
+<p>Make small or soft photos bigger and crisper. The AI runs on your own phone or laptop, so your photo never leaves it.</p>
+<ul class="cm-chips"><li>Free</li><li>Nothing is uploaded</li><li>Up to 4× bigger</li></ul>
+</div>
+
+<section class="cm-card" aria-label="Sharpen and upscale tool">
+<label class="cm-drop up-drop" id="drop">
+<img alt="" id="thumb">
+<input type="file" accept="image/*" id="file" aria-label="Choose a photo">
+<span class="cm-txt"><span class="cm-step">Your photo</span><strong>Tap or drop a photo here</strong><span class="cm-hint">JPG, PNG or WebP. Works best on faces, products, flyers and video stills.</span></span>
+</label>
+
+<div class="up-modes" role="group" aria-label="What should it do?">
+<button type="button" data-s="1" aria-pressed="false">Sharpen<small>same size</small></button>
+<button type="button" data-s="2" aria-pressed="true">2× bigger<small>recommended</small></button>
+<button type="button" data-s="4" aria-pressed="false">4× bigger<small>small photos</small></button>
+</div>
+<p class="up-size" id="size" aria-live="polite"></p>
+<div class="up-go">
+<button type="button" class="cm-btn" id="go" disabled>Enhance photo</button>
+<button type="button" class="cm-btn alt" id="cancel" hidden>Cancel</button>
+</div>
+<div class="up-prog" id="prog" aria-hidden="true"><i id="bar-fill"></i></div>
+<p class="cm-status" id="status" role="status" aria-live="polite">Choose a photo to start.</p>
+
+<div class="cm-work" id="work">
+<div class="up-view" role="group" aria-label="Preview">
+<button type="button" id="v-fit" aria-pressed="true">Whole photo</button>
+<button type="button" id="v-zoom" aria-pressed="false">Zoom in</button>
+</div>
+<div class="cm-cmp" id="cmp" style="margin-top:12px">
+<canvas id="cv-after" aria-label="Your photo after"></canvas>
+<canvas class="cm-before" id="cv-before" aria-label="Your photo before"></canvas>
+<span class="cm-tag l">Before</span><span class="cm-tag r">After</span>
+<div class="cm-bar" id="bar" role="slider" tabindex="0" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="cm-knob" aria-hidden="true">&#8596;</span></div>
+</div>
+<div class="cm-ctl">
+<div class="cm-sliders">
+<label for="detail"><span class="cm-lab"><span>AI detail</span><output id="detail-out" for="detail">100%</output></span>
+<input type="range" id="detail" min="0" max="100" value="100" aria-describedby="detail-hint"></label>
+<p class="cm-hint2" id="detail-hint">Pull it down if skin or textures look painted. 100% is the full AI result.</p>
+</div>
+<div class="cm-dls">
+<button type="button" class="cm-btn cm-dl" id="download">Download photo</button>
+<button type="button" class="cm-btn alt cm-dl" id="again">Try another photo</button>
+</div>
+</div>
+<p class="cm-note" id="out-note"></p>
+</div>
+</section>
+
+<section class="cm-sec" aria-labelledby="h-tips">
+<h2 id="h-tips">Get the best result</h2>
+<ol class="cm-steps">
+<li><b>Start from the best copy you have.</b> A photo straight from the phone beats one that has been sent on WhatsApp a few times.</li>
+<li><b>Pick the right size.</b> Use <b>4×</b> for tiny pictures like logos and screenshots, <b>2×</b> for most photos, and <b>Sharpen</b> when the size is fine but it looks soft.</li>
+<li><b>Check faces.</b> Use <b>Zoom in</b> to look closely. If skin looks too smooth or painted, lower <b>AI detail</b> a little.</li>
+</ol>
+<div class="cm-box"><b>Good to know:</b> the AI rebuilds edges and texture, but it cannot bring back things that are not in the photo at all, like text that is completely smudged or a face blurred by heavy motion. Big photos take longer, especially on phones. Keep the page open while it works. Very large photos are worked on at a smaller size, and the result is limited to 4096 pixels on the long side.</div>
+</section>
+
+<section class="cm-sec" aria-labelledby="h-priv">
+<h2 id="h-priv">Private by design</h2>
+<p>The AI model downloads to your browser once, then your photo is processed on your own device. It is never sent anywhere, and nothing is saved. More free tools: <a href="/color-match">Colour Match</a>.</p>
+</section>
+
+<section class="cm-sec cm-support" id="support" aria-labelledby="h-sup">
+<h2 id="h-sup">Found it useful?</h2>
+<p>This tool is free. If it saved you time, tell a friend, or get your next design or video done by the studio.</p>
+<div class="cm-btns">
+<a class="cm-btn" href="https://wa.me/233248037049">WhatsApp us</a>
+<a class="cm-btn alt" href="/#shop">More from the shop</a>
+</div>
+</section>
+</main>
+<footer>&copy; Demarsive Media &middot; Accra, Ghana &middot; <a href="/">Home</a> &middot; <a href="/gallery">Our work</a> &middot; Uses <a href="assets/models/LICENSE-Real-ESRGAN.txt">Real-ESRGAN</a> and <a href="assets/ort-1.31.1/LICENSE.txt">ONNX Runtime</a></footer>
+
+<script src="assets/dm-data.js?v=3471cdc5"></script>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function track(n, once) { try { window.DM && DM.track(n, once); } catch (e) {} }
+  track('utool', true);
+  var PHONE = /Android|iPhone|iPad/i.test(navigator.userAgent || '') || (window.innerWidth || 800) < 700;
+  var CAP_IN = PHONE ? 640 : 1000, CAP_OUT = 4096, TILE = 128, PAD = 12;
+  var statusEl = $('status'), work = $('work'), go = $('go'), cancelBtn = $('cancel'), prog = $('prog'), fill = $('bar-fill');
+  var img = null, scale = 2, aiCanvas = null, baseCanvas = null, running = false, stop = false, zoom = false;
+  var cvA = $('cv-after'), cvB = $('cv-before'), ctxA = cvA.getContext('2d'), ctxB = cvB.getContext('2d'), detail = $('detail');
+
+  var THREADS = self.crossOriginIsolated ? Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)) : 1;
+  var worker = null, ready = null, jobs = {}, jobId = 0;
+
+  function say(t, err) { statusEl.textContent = t; statusEl.className = 'cm-status' + (err ? ' err' : ''); }
+  function sizes() {
+    var ow = img.naturalWidth, oh = img.naturalHeight, k = Math.min(1, CAP_OUT / Math.max(ow * scale, oh * scale));
+    var tw = Math.round(ow * scale * k), th = Math.round(oh * scale * k);
+    var ki = Math.min(1, CAP_IN / Math.max(ow, oh));
+    return { ow: ow, oh: oh, tw: tw, th: th, iw: Math.max(8, Math.round(ow * ki)), ih: Math.max(8, Math.round(oh * ki)) };
+  }
+  function showSize() {
+    if (!img) { $('size').textContent = ''; return; }
+    var z = sizes();
+    $('size').textContent = z.ow + ' × ' + z.oh + ' px  →  ' + z.tw + ' × ' + z.th + ' px';
+  }
+
+  // file in
+  function load(file) {
+    if (running) return;
+    var url = URL.createObjectURL(file), im = new Image();
+    im.onload = function () {
+      URL.revokeObjectURL(url); img = im; aiCanvas = null; work.classList.remove('on');
+      var c = document.createElement('canvas'), s = Math.min(1, 600 / Math.max(im.naturalWidth, im.naturalHeight));
+      c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      $('thumb').src = c.toDataURL('image/jpeg', 0.8); $('drop').classList.add('has');
+      go.disabled = false; showSize(); say('Ready. Pick a size, then tap Enhance photo.');
+    };
+    im.onerror = function () { URL.revokeObjectURL(url); say('That picture could not be opened. Try a JPG or PNG. iPhone HEIC files need to be shared as JPG.', true); };
+    im.src = url;
+  }
+  var inp = $('file'), drop = $('drop');
+  inp.addEventListener('change', function () { if (inp.files && inp.files[0]) load(inp.files[0]); inp.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (n) { drop.addEventListener(n, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (n) { drop.addEventListener(n, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) load(f); });
+
+  // modes
+  [].forEach.call(document.querySelectorAll('.up-modes button'), function (b) {
+    b.addEventListener('click', function () {
+      if (running) return;
+      scale = Number(b.dataset.s);
+      [].forEach.call(document.querySelectorAll('.up-modes button'), function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      showSize();
+      if (aiCanvas) say('Size changed. Tap Enhance photo again.');
+    });
+  });
+
+  function getSession() {
+    if (ready) return ready;
+    ready = new Promise(function (ok, bad) {
+      try { worker = new Worker('/assets/upscale-worker.js', { type: 'module' }); } catch (e) { bad(e); return; }
+      worker.onmessage = function (e) {
+        var m = e.data;
+        if (m.type === 'ready') ok({ run: run });
+        else if (m.type === 'out') { var j = jobs[m.id]; delete jobs[m.id]; if (j) j.ok(m.data); }
+        else if (m.type === 'error') { if (m.id != null && jobs[m.id]) { var jj = jobs[m.id]; delete jobs[m.id]; jj.bad(new Error(m.msg)); } else bad(new Error(m.msg)); }
+      };
+      worker.onerror = function (e) { bad(new Error(e.message || 'worker failed')); };
+      worker.postMessage({ type: 'init', threads: THREADS });
+    });
+    ready.catch(function () { ready = null; if (worker) worker.terminate(); worker = null; });
+    return ready;
+    function run(data, w, h) {
+      return new Promise(function (ok, bad) { var id = ++jobId; jobs[id] = { ok: ok, bad: bad }; worker.postMessage({ type: 'run', id: id, data: data, w: w, h: h }, [data.buffer]); });
+    }
+  }
+  function resize(src, w, h) { // high-quality resize, halving steps when shrinking a lot
+    var cur = src;
+    while (cur.width / 2 >= w && cur.height / 2 >= h) {
+      var hc = document.createElement('canvas'); hc.width = Math.round(cur.width / 2); hc.height = Math.round(cur.height / 2);
+      var hx = hc.getContext('2d'); hx.imageSmoothingQuality = 'high'; hx.drawImage(cur, 0, 0, hc.width, hc.height); cur = hc;
+    }
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    var x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(cur, 0, 0, w, h);
+    return c;
+  }
+
+  go.addEventListener('click', function () {
+    if (!img || running) return;
+    running = true; stop = false; go.disabled = true; cancelBtn.hidden = false; prog.classList.add('on'); fill.style.width = '0%';
+    say('Getting the AI ready…');
+    var z = sizes(), t0 = 0;
+    getSession().then(function (sess) {
+      var inC = document.createElement('canvas'); inC.width = z.iw; inC.height = z.ih;
+      var ix = inC.getContext('2d', { willReadFrequently: true }); ix.fillStyle = '#fff'; ix.fillRect(0, 0, z.iw, z.ih); ix.imageSmoothingQuality = 'high'; ix.drawImage(img, 0, 0, z.iw, z.ih);
+      var src = ix.getImageData(0, 0, z.iw, z.ih).data, OW = z.iw * 4, OH = z.ih * 4;
+      var out = document.createElement('canvas'); out.width = OW; out.height = OH; var ox = out.getContext('2d');
+      var tiles = [];
+      for (var ty = 0; ty < z.ih; ty += TILE) for (var tx = 0; tx < z.iw; tx += TILE) tiles.push([tx, ty, Math.min(TILE, z.iw - tx), Math.min(TILE, z.ih - ty)]);
+      var i = 0; t0 = performance.now();
+      function next() {
+        if (stop) throw new Error('cancel');
+        if (i >= tiles.length) return Promise.resolve();
+        var t = tiles[i], x0 = Math.max(0, t[0] - PAD), y0 = Math.max(0, t[1] - PAD), x1 = Math.min(z.iw, t[0] + t[2] + PAD), y1 = Math.min(z.ih, t[1] + t[3] + PAD);
+        var w = x1 - x0, h = y1 - y0, n = w * h, data = new Float32Array(3 * n);
+        for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) {
+          var p = ((y0 + yy) * z.iw + x0 + xx) * 4, q = yy * w + xx;
+          data[q] = src[p] / 255; data[n + q] = src[p + 1] / 255; data[2 * n + q] = src[p + 2] / 255;
+        }
+        return sess.run(data, w, h).then(function (o) {
+          var W4 = w * 4, H4 = h * 4, N4 = W4 * H4;
+          var cx = (t[0] - x0) * 4, cy = (t[1] - y0) * 4, cw = t[2] * 4, ch = t[3] * 4, id = ox.createImageData(cw, ch), d = id.data;
+          for (var yy = 0; yy < ch; yy++) for (var xx = 0; xx < cw; xx++) {
+            var s = (cy + yy) * W4 + cx + xx, k = (yy * cw + xx) * 4;
+            d[k] = o[s] * 255 + 0.5; d[k + 1] = o[N4 + s] * 255 + 0.5; d[k + 2] = o[2 * N4 + s] * 255 + 0.5; d[k + 3] = 255;
+          }
+          ox.putImageData(id, t[0] * 4, t[1] * 4);
+          i++;
+          var pct = i / tiles.length, el = (performance.now() - t0) / 1000, left = Math.max(0, Math.round(el / pct - el));
+          fill.style.width = Math.round(pct * 100) + '%';
+          say('Enhancing… ' + Math.round(pct * 100) + '%' + (i > 1 ? '  ·  about ' + (left > 90 ? Math.round(left / 60) + ' min' : left + ' s') + ' left' : ''));
+          return next();
+        });
+      }
+      return next().then(function () {
+        say('Finishing…');
+        aiCanvas = (OW === z.tw && OH === z.th) ? out : resize(out, z.tw, z.th);
+        var bc = document.createElement('canvas'); bc.width = z.ow; bc.height = z.oh; var bx = bc.getContext('2d'); bx.fillStyle = '#fff'; bx.fillRect(0, 0, z.ow, z.oh); bx.drawImage(img, 0, 0);
+        baseCanvas = resize(bc, z.tw, z.th);
+        var secs = Math.round((performance.now() - t0) / 1000);
+        $('out-note').textContent = 'Your photo will download at ' + z.tw + ' × ' + z.th + ' px.' + (z.iw < z.ow ? ' It was large, so the AI worked on it at ' + z.iw + ' × ' + z.ih + ' px.' : '');
+        work.classList.add('on'); paint(); say('Done in ' + secs + ' s. Drag the line to compare, or tap Zoom in.');
+        track('urun');
+      });
+    }).catch(function (e) {
+      if (e && e.message === 'cancel') say('Stopped.');
+      else { say('Sorry, this device could not run the AI. Try a smaller photo, or another browser like Chrome.', true); if (window.console) console.warn(e); }
+    }).then(function () { running = false; go.disabled = false; cancelBtn.hidden = true; prog.classList.remove('on'); });
+  });
+  cancelBtn.addEventListener('click', function () { stop = true; say('Stopping…'); });
+
+  // compose: base + detail * (ai - base)
+  function composed() {
+    var c = document.createElement('canvas'); c.width = aiCanvas.width; c.height = aiCanvas.height; var x = c.getContext('2d');
+    x.drawImage(baseCanvas, 0, 0); x.globalAlpha = detail.value / 100; x.drawImage(aiCanvas, 0, 0); x.globalAlpha = 1; return c;
+  }
+  function paint() {
+    if (!aiCanvas) return;
+    var W = aiCanvas.width, H = aiCanvas.height, sx = 0, sy = 0, sw = W, sh = H, maxw = 1100;
+    if (zoom) { sw = Math.min(W, 700); sh = Math.min(H, Math.round(700 * 0.75)); sx = Math.round((W - sw) / 2); sy = Math.round((H - sh) * 0.3); }
+    var dw = zoom ? sw : Math.min(maxw, W), dh = Math.round(dw * sh / sw);
+    cvA.width = cvB.width = dw; cvA.height = cvB.height = dh;
+    [ctxA, ctxB].forEach(function (x) { x.imageSmoothingEnabled = !zoom; x.imageSmoothingQuality = 'high'; });
+    ctxB.drawImage(baseCanvas, sx, sy, sw, sh, 0, 0, dw, dh);
+    ctxA.drawImage(baseCanvas, sx, sy, sw, sh, 0, 0, dw, dh);
+    ctxA.globalAlpha = detail.value / 100; ctxA.drawImage(aiCanvas, sx, sy, sw, sh, 0, 0, dw, dh); ctxA.globalAlpha = 1;
+  }
+  detail.addEventListener('input', function () { $('detail-out').textContent = detail.value + '%'; paint(); });
+  $('v-fit').addEventListener('click', function () { zoom = false; this.setAttribute('aria-pressed', 'true'); $('v-zoom').setAttribute('aria-pressed', 'false'); paint(); });
+  $('v-zoom').addEventListener('click', function () { zoom = true; this.setAttribute('aria-pressed', 'true'); $('v-fit').setAttribute('aria-pressed', 'false'); paint(); });
+
+  $('download').addEventListener('click', function () {
+    if (!aiCanvas) return;
+    var btn = this; btn.disabled = true;
+    composed().toBlob(function (blob) {
+      btn.disabled = false; if (!blob) { say('Could not save on this device. Try a smaller size.', true); return; }
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'demarsive-enhanced-' + (scale === 1 ? 'sharp' : scale + 'x') + '.jpg';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      say('Downloaded.'); track('udl');
+    }, 'image/jpeg', 0.93);
+  });
+  $('again').addEventListener('click', function () { inp.click(); });
+
+  // before / after wipe
+  var cmp = $('cmp'), bar = $('bar'), pos = 50, drag = false;
+  function setPos(p) { pos = Math.max(0, Math.min(100, p)); cvB.style.clipPath = 'inset(0 ' + (100 - pos) + '% 0 0)'; bar.style.left = pos + '%'; bar.setAttribute('aria-valuenow', Math.round(pos)); }
+  function fromEvent(e) { var r = cmp.getBoundingClientRect(); setPos((e.clientX - r.left) / r.width * 100); }
+  cmp.addEventListener('pointerdown', function (e) { drag = true; try { cmp.setPointerCapture(e.pointerId); } catch (x) {} fromEvent(e); });
+  cmp.addEventListener('pointermove', function (e) { if (drag) fromEvent(e); });
+  cmp.addEventListener('pointerup', function () { drag = false; });
+  cmp.addEventListener('pointercancel', function () { drag = false; });
+  bar.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') { setPos(pos - 4); e.preventDefault(); } else if (e.key === 'ArrowRight') { setPos(pos + 4); e.preventDefault(); } });
+  setPos(50);
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="wa.me"]'); if (a) track('whatsapp'); });
+})();
+</script>
+</body>
+</html>

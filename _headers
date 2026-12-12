@@ -1,0 +1,13 @@
+/upscale
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+/upscale.html
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+/assets/upscale-worker.js
+  Cross-Origin-Embedder-Policy: credentialless
+/assets/ort-1.31.1/*
+  Cross-Origin-Embedder-Policy: credentialless
+  Cache-Control: public, max-age=31536000, immutable
+/assets/models/*
+  Cache-Control: public, max-age=2592000
