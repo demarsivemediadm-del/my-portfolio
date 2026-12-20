@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove background noise from audio and video, free | Demarsive Media</title>
+<meta name="description" content="Remove fan noise, hiss, generator hum, traffic and wind from voice recordings. Free, runs in your browser, nothing is uploaded.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/img/logo-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html{background:#050507}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;background:#050507;color:#fff;font-size:17px;line-height:1.5}
+a{color:#C3B1FF}
+button,input{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,.nz-drop:focus-within{outline:3px solid #8E6BFF;outline-offset:3px}
+.g-navwrap{position:sticky;top:12px;z-index:10;height:0}
+.g-nav{margin:0 auto;width:fit-content;max-width:calc(100% - 24px);box-sizing:border-box;background:rgba(17,17,19,.78);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 36px rgba(0,0,0,.22);border-radius:28px;display:flex;align-items:center;gap:0 26px;padding:2px 24px;font-size:14px;white-space:nowrap}
+.g-nav a{color:#D6D6DA;text-decoration:none;padding:14px 0}
+.g-nav a.g-brand{color:#F5F5F3;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:10px;padding:9px 0}
+.g-nav a.g-wa{color:#fff;font-weight:600}
+main{max-width:1000px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+.nz-head{padding:clamp(120px,11vw,160px) 0 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.nz-eyebrow{font-size:16px;font-weight:600;color:#C3B1FF}
+.nz-beta{display:inline-block;vertical-align:middle;margin-left:.2em;padding:.18em .5em;border-radius:999px;background:#C3B1FF;color:#000;font-size:.26em;font-weight:600;letter-spacing:.04em;text-transform:uppercase;transform:translateY(-.35em)}
+.nz-head h1{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.05;font-size:clamp(40px,6.2vw,80px)}
+.nz-head p{margin:0;color:#D8D8DE;font-size:clamp(19px,1.9vw,23px);max-width:680px}
+.nz-chips{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:6px 0 0;padding:0;list-style:none;color:#B9B9C2;font-size:15px}
+.nz-chips li::before{content:"✓ ";color:#C3B1FF}
+.nz-card{margin:36px 0 0;padding:clamp(18px,3vw,32px);border-radius:28px;background:linear-gradient(160deg,#14102A,#0B0818 60%);border:1px solid rgba(195,177,255,.22)}
+.nz-drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:190px;padding:18px;border-radius:20px;border:2px dashed rgba(195,177,255,.45);background:rgba(255,255,255,.03);text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.nz-drop:hover,.nz-drop.over{border-color:#C3B1FF;background:rgba(195,177,255,.09)}
+.nz-drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.nz-drop strong{font-size:22px;font-weight:600}
+.nz-drop span{color:#B9B9C2;font-size:15px;max-width:420px}
+.nz-icon{width:52px;height:52px;border-radius:50%;background:rgba(195,177,255,.16);display:flex;align-items:center;justify-content:center;color:#C3B1FF;font-size:24px}
+.nz-sample{display:flex;justify-content:center;margin-top:14px}
+.nz-link{background:none;border:0;color:#C3B1FF;font-weight:600;font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 8px}
+.nz-status{min-height:26px;margin:14px 0 0;text-align:center;color:#D8D8DE;font-size:16px}
+.nz-status.err{color:#FF9B9B}
+.nz-prog{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px auto 0;max-width:420px;display:none}
+.nz-prog.on{display:block}
+.nz-prog i{display:block;height:100%;width:0;background:#C3B1FF;transition:width .25s}
+.nz-work{display:none;margin-top:18px}
+.nz-work.on{display:block}
+.nz-file{margin:0 0 10px;color:#B9B9C2;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nz-wave{position:relative;border-radius:18px;background:#09070F;border:1px solid rgba(255,255,255,.08);overflow:hidden;cursor:pointer;touch-action:pan-y}
+.nz-wave canvas{display:block;width:100%;height:150px}
+.nz-head2{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:0;pointer-events:none;box-shadow:0 0 8px rgba(255,255,255,.6)}
+.nz-legend{display:flex;gap:18px;margin:8px 0 0;color:#A9A9B2;font-size:14px}
+.nz-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.nz-play{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.nz-pp{width:60px;height:60px;border-radius:50%;border:0;background:#fff;color:#000;font-size:22px;cursor:pointer;flex:none}
+.nz-seg{display:inline-flex;padding:4px;border-radius:999px;background:#0E0E12;border:1px solid rgba(255,255,255,.14)}
+.nz-seg button{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:transparent;color:#D8D8DE;font-weight:600;font-size:16px;cursor:pointer}
+.nz-seg button[aria-pressed=true]{background:#C3B1FF;color:#000}
+.nz-time{color:#A9A9B2;font-variant-numeric:tabular-nums;font-size:15px;margin-left:auto}
+.nz-ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:end;margin-top:18px}
+.nz-lab{display:flex;justify-content:space-between;font-weight:600;margin-bottom:2px}
+.nz-lab output{color:#C3B1FF}
+input[type=range]{width:100%;height:44px;margin:0;background:transparent;accent-color:#C3B1FF}
+.nz-hint{margin:0;color:#A9A9B2;font-size:14px;line-height:1.4}
+.nz-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;border:0;font-weight:600;font-size:18px;text-decoration:none;cursor:pointer;background:#C3B1FF;color:#000}
+.nz-btn:hover{background:#D5C8FF}
+.nz-btn.alt{background:transparent;color:#fff;border:1px solid #C3B1FF}
+.nz-btn[disabled]{opacity:.45;cursor:not-allowed}
+.nz-note{margin:12px 0 0;color:#A9A9B2;font-size:14.5px}
+.nz-sec{margin:clamp(48px,6vw,80px) 0 0}
+.nz-sec h2{margin:0 0 6px;font-weight:600;letter-spacing:-.02em;font-size:clamp(28px,3.4vw,42px);line-height:1.1}
+.nz-sec>p{margin:0 0 20px;color:#D8D8DE}
+.nz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.nz-grid li{padding:20px;border-radius:20px;background:#0E0E12;border:1px solid rgba(255,255,255,.09);color:#D8D8DE}
+.nz-grid b{display:block;color:#fff;margin-bottom:4px}
+.nz-more{display:flex;flex-wrap:wrap;gap:12px}
+footer{padding:56px 20px 64px;text-align:center;color:#A9A9B2;font-size:15px}
+footer a{color:#D6D6DA}
+@media (max-width:720px){.g-nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(17,17,19,.95);gap:0 16px;padding:2px 18px}.g-nav .g-opt{display:none}.nz-ctl{grid-template-columns:1fr}.nz-ctl .nz-btn{width:100%}.nz-time{margin-left:0;width:100%}.nz-wave canvas{height:120px}}
+@media (prefers-reduced-motion:reduce){.nz-drop,.nz-prog i{transition:none}}
+</style>
+</head>
+<body>
+<div class="g-navwrap"><header class="g-nav">
+<a class="g-brand" href="/"><img src="/assets/img/logo-white.png" alt="" style="height:30px;width:auto;display:block">Demarsive Media</a>
+<a href="/">Home</a>
+<a class="g-opt" href="/#shop">Shop</a>
+<a class="g-opt" href="/gallery">Work</a>
+<a class="g-wa" href="https://wa.me/233248037049">WhatsApp</a>
+</header></div>
+
+<main>
+<div class="nz-head">
+<span class="nz-eyebrow">Free tool from the studio · improving every week</span>
+<h1>Remove Noise <span class="nz-beta">Beta</span></h1>
+<p>Clean fan noise, hiss, generator hum, traffic and wind out of voice recordings. Hear the difference, then download the clean audio.</p>
+<ul class="nz-chips"><li>Free</li><li>Nothing is uploaded</li><li>Audio or video files</li></ul>
+</div>
+
+<section class="nz-card" aria-label="Noise removal tool">
+<label class="nz-drop" id="drop">
+<input type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.ogg,.opus,.mp4,.mov,.webm" id="file" aria-label="Choose an audio or video file">
+<span class="nz-icon" aria-hidden="true">&#9835;</span>
+<strong>Choose your recording</strong>
+<span>Tap or drop an audio or video file here: voice notes, interviews, vlogs, podcasts.</span>
+</label>
+<div class="nz-sample"><button class="nz-link" id="sample" type="button">No file handy? Try a noisy sample</button></div>
+<p class="nz-status" id="status" role="status" aria-live="polite"></p>
+<div class="nz-prog" id="prog" aria-hidden="true"><i id="bar"></i></div>
+
+<div class="nz-work" id="work">
+<p class="nz-file" id="fname"></p>
+<div class="nz-wave" id="wave" role="slider" tabindex="0" aria-label="Playback position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+<canvas id="cv"></canvas><span class="nz-head2" id="ph"></span>
+</div>
+<div class="nz-legend"><span><i style="background:#4A4752"></i>Original</span><span><i style="background:#C3B1FF"></i>Clean</span></div>
+<div class="nz-play">
+<button class="nz-pp" id="pp" type="button" aria-label="Play">&#9654;</button>
+<div class="nz-seg" role="group" aria-label="Listen to">
+<button type="button" id="ab-o" aria-pressed="false">Original</button>
+<button type="button" id="ab-c" aria-pressed="true">Clean</button>
+</div>
+<span class="nz-time" id="time">0:00 / 0:00</span>
+</div>
+<div class="nz-ctl">
+<label><span class="nz-lab">Strength <output id="sv">90%</output></span>
+<input type="range" id="strength" min="0" max="100" value="90">
+<span class="nz-hint">Lower it if the voice sounds thin or robotic. It mixes some of the original back in.</span></label>
+<button class="nz-btn" id="dl" type="button">Download clean audio</button>
+</div>
+<p class="nz-note" id="vnote" hidden>This gives you the clean audio as a .wav file. In your editor, put it under your video and mute the clip's original sound. They line up exactly.</p>
+</div>
+</section>
+
+<section class="nz-sec">
+<h2>Works best on</h2>
+<p>It is trained on speech, so it keeps voices and removes the rest.</p>
+<ul class="nz-grid">
+<li><b>Fans, AC and generators</b>Steady hums and whooshes behind a voice.</li>
+<li><b>Hiss and room noise</b>Cheap mics, phone recordings, quiet rooms with a buzz.</li>
+<li><b>Traffic and wind</b>Street interviews and outdoor vlogs.</li>
+<li><b>Not for music</b>It treats music as noise. Use it on voice only.</li>
+</ul>
+</section>
+
+<section class="nz-sec">
+<h2>More free tools</h2>
+<p>Made for creators, by the studio.</p>
+<div class="nz-more"><a class="nz-btn alt" href="/color-match">Colour Match</a><a class="nz-btn alt" href="/upscale">Sharpen &amp; Upscale</a><a class="nz-btn alt" href="/looks">Demarsive Looks</a></div>
+</section>
+</main>
+<footer>© Demarsive Media · Accra · <a href="/">demarsivemedia.com</a> · Noise model: RNNoise (BSD licence)</footer>
+
+<script>
+(() => {
+const $ = (id) => document.getElementById(id);
+const SR = 48000;
+const isPhone = matchMedia('(max-width:720px)').matches || /Android|iPhone|iPad/i.test(navigator.userAgent);
+const MAX_MIN = isPhone ? 8 : 20;
+const MAX_MB = isPhone ? 250 : 900;
+const st = $('status'), prog = $('prog'), bar = $('bar');
+let ctx = null, orig = null, clean = null, srcs = null, gO = null, gC = null;
+let playing = false, startAt = 0, offset = 0, mode = 'clean', raf = 0, baseName = 'audio', busy = false;
+let worker = null, jobId = 0;
+
+const say = (t, err) => { st.textContent = t; st.classList.toggle('err', !!err); };
+const fmt = (s) => { s = Math.max(0, s); const m = Math.floor(s / 60); return m + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
+const strength = () => $('strength').value / 100;
+const audioCtx = () => (ctx ||= new (window.AudioContext || window.webkitAudioContext)());
+
+function getWorker() {
+  if (!worker) worker = new Worker('/assets/noise-worker.js', { type: 'module' });
+  return worker;
+}
+function denoise(channels) {
+  return new Promise((resolve, reject) => {
+    const id = ++jobId, w = getWorker();
+    w.onmessage = (e) => {
+      const d = e.data; if (d.id !== id) return;
+      if (d.error) reject(new Error(d.error));
+      else if (d.channels) resolve(d.channels);
+      else if (d.progress != null) { bar.style.width = Math.round(d.progress * 100) + '%'; say('Cleaning… ' + Math.round(d.progress * 100) + '%'); }
+    };
+    w.onerror = (e) => reject(new Error(e.message || 'worker failed'));
+    w.postMessage({ id, channels }, channels.map((c) => c.buffer));
+  });
+}
+
+async function handle(file, name) {
+  if (busy) return;
+  if (file.size > MAX_MB * 1048576) { say(`That file is too big (${Math.round(file.size / 1048576)} MB). Try one under ${MAX_MB} MB, or cut it shorter first.`, true); return; }
+  busy = true; stop(); $('work').classList.remove('on');
+  baseName = (file.name || 'audio').replace(/\.[^.]+$/, '') || 'audio';
+  const isVideo = /^video\//.test(file.type) || /\.(mp4|mov|webm|mkv)$/i.test(file.name || '');
+  try {
+    say('Reading the sound…'); prog.classList.add('on'); bar.style.width = '0%';
+    const buf = await file.arrayBuffer();
+    const ac = audioCtx();
+    let decoded;
+    try { decoded = await ac.decodeAudioData(buf); }
+    catch { throw new Error(isVideo ? 'Could not read the sound in this video. Try exporting it as MP4 or saving the audio first.' : 'Could not read this file. Try MP3, WAV or M4A.'); }
+    if (decoded.duration > MAX_MIN * 60) throw new Error(`That recording is ${Math.round(decoded.duration / 60)} minutes long. This test handles up to ${MAX_MIN} minutes${isPhone ? ' on a phone' : ''}. Cut it shorter and try again.`);
+    // resample to 48 kHz, max 2 channels
+    const ch = Math.min(2, decoded.numberOfChannels);
+    const len = Math.ceil(decoded.duration * SR);
+    const off = new OfflineAudioContext(ch, len, SR);
+    const s = off.createBufferSource(); s.buffer = decoded; s.connect(off.destination); s.start();
+    const res = await off.startRendering();
+    let chans = []; for (let c = 0; c < ch; c++) chans.push(res.getChannelData(c).slice());
+    // phone recordings are often the same sound on both sides: clean once
+    let dual = false;
+    if (ch === 2) {
+      const a = chans[0], b = chans[1]; let d = 0, e = 0;
+      for (let i = 0; i < a.length; i += 7) { const x = a[i] - b[i]; d += x * x; e += a[i] * a[i]; }
+      dual = d < e * 0.001;
+      if (dual) chans = [chans[0]];
+    }
+    orig = chans.map((c) => c.slice());
+    if (dual) orig.push(orig[0]);
+    say('Cleaning… 0%');
+    const t0 = performance.now();
+    let out = await denoise(chans);
+    if (dual) out = [out[0], out[0]];
+    clean = out;
+    bar.style.width = '100%';
+    const secs = ((performance.now() - t0) / 1000).toFixed(1);
+    say(`Done in ${secs} s. Press play and switch between Original and Clean.`);
+    $('fname').textContent = name || file.name || 'Your recording';
+    $('vnote').hidden = !isVideo;
+    $('work').classList.add('on');
+    draw(); setTime();
+  } catch (err) {
+    say(err.message || 'Something went wrong. Try another file.', true);
+  } finally {
+    busy = false; setTimeout(() => prog.classList.remove('on'), 600);
+  }
+}
+
+// ---------- waveform ----------
+function draw() {
+  const cv = $('cv'), r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  const g = cv.getContext('2d'), W = cv.width, H = cv.height, mid = H / 2;
+  g.clearRect(0, 0, W, H);
+  const a = orig[0], b = clean[0], L = a.length, step = L / W, s = strength();
+  let peak = 1e-6; for (let i = 0; i < L; i += 97) peak = Math.max(peak, Math.abs(a[i]));
+  const k = (H * 0.46) / peak;
+  for (const [arr, col, mix] of [[a, '#4A4752', false], [b, '#C3B1FF', true]]) {
+    g.fillStyle = col; g.beginPath();
+    for (let x = 0; x < W; x++) {
+      let mx = 0; const st0 = Math.floor(x * step), en = Math.min(L, Math.floor((x + 1) * step));
+      for (let i = st0; i < en; i += 3) { const v = mix ? arr[i] * s + a[i] * (1 - s) : arr[i]; const av = v < 0 ? -v : v; if (av > mx) mx = av; }
+      const h = Math.max(1, mx * k); g.rect(x, mid - h, 1, h * 2);
+    }
+    g.fill();
+  }
+}
+addEventListener('resize', () => { if (orig) draw(); });
+
+// ---------- playback ----------
+const dur = () => (orig ? orig[0].length / SR : 0);
+const pos = () => (playing ? Math.min(dur(), offset + audioCtx().currentTime - startAt) : offset);
+function toBuffer(chs) {
+  const b = audioCtx().createBuffer(chs.length, chs[0].length, SR);
+  chs.forEach((c, i) => b.copyToChannel(c, i)); return b;
+}
+let bufO = null, bufC = null;
+function gains() {
+  if (!gO) return; const s = strength(), t = audioCtx().currentTime;
+  gO.gain.setTargetAtTime(mode === 'clean' ? 1 - s : 1, t, 0.015);
+  gC.gain.setTargetAtTime(mode === 'clean' ? s : 0, t, 0.015);
+}
+function play() {
+  const ac = audioCtx(); if (ac.state === 'suspended') ac.resume();
+  if (!bufO || bufO.length !== orig[0].length) { bufO = toBuffer(orig); bufC = toBuffer(clean); }
+  if (offset >= dur() - 0.05) offset = 0;
+  gO = ac.createGain(); gC = ac.createGain(); gO.connect(ac.destination); gC.connect(ac.destination);
+  const s = strength();
+  gO.gain.value = mode === 'clean' ? 1 - s : 1; gC.gain.value = mode === 'clean' ? s : 0;
+  const so = ac.createBufferSource(), sc = ac.createBufferSource();
+  so.buffer = bufO; sc.buffer = bufC; so.connect(gO); sc.connect(gC);
+  startAt = ac.currentTime + 0.03; so.start(startAt, offset); sc.start(startAt, offset);
+  so.onended = () => { if (playing && pos() >= dur() - 0.05) { stop(); offset = 0; setTime(); } };
+  srcs = [so, sc]; playing = true; $('pp').innerHTML = '&#10074;&#10074;'; $('pp').setAttribute('aria-label', 'Pause');
+  tick();
+}
+function stop() {
+  if (srcs) { offset = pos(); srcs.forEach((s) => { s.onended = null; try { s.stop(); } catch {} }); srcs = null; }
+  playing = false; cancelAnimationFrame(raf);
+  $('pp').innerHTML = '&#9654;'; $('pp').setAttribute('aria-label', 'Play');
+}
+function setTime() {
+  const p = pos(), d = dur();
+  $('time').textContent = fmt(p) + ' / ' + fmt(d);
+  $('ph').style.left = (d ? (p / d) * 100 : 0) + '%';
+  $('wave').setAttribute('aria-valuenow', d ? Math.round((p / d) * 100) : 0);
+}
+function tick() { setTime(); if (playing) raf = requestAnimationFrame(tick); }
+function seek(frac) { const was = playing; stop(); offset = Math.max(0, Math.min(1, frac)) * dur(); setTime(); if (was) play(); }
+
+$('pp').onclick = () => (playing ? stop() : play());
+for (const [id, m] of [['ab-o', 'orig'], ['ab-c', 'clean']]) {
+  $(id).onclick = () => { mode = m; $('ab-o').setAttribute('aria-pressed', m === 'orig'); $('ab-c').setAttribute('aria-pressed', m === 'clean'); gains(); };
+}
+$('strength').oninput = () => { $('sv').textContent = $('strength').value + '%'; gains(); };
+$('strength').onchange = () => { if (orig) draw(); };
+$('wave').addEventListener('pointerdown', (e) => { if (!orig) return; const r = $('wave').getBoundingClientRect(); seek((e.clientX - r.left) / r.width); });
+$('wave').addEventListener('keydown', (e) => {
+  if (!orig) return;
+  if (e.key === 'ArrowRight') { seek((pos() + 5) / dur()); e.preventDefault(); }
+  if (e.key === 'ArrowLeft') { seek((pos() - 5) / dur()); e.preventDefault(); }
+  if (e.key === ' ') { playing ? stop() : play(); e.preventDefault(); }
+});
+
+// ---------- download ----------
+$('dl').onclick = () => {
+  if (!orig) return;
+  const s = strength(), n = orig.length, L = orig[0].length;
+  const ab = new ArrayBuffer(44 + L * n * 2), v = new DataView(ab);
+  const w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + L * n * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, n, true); v.setUint32(24, SR, true);
+  v.setUint32(28, SR * n * 2, true); v.setUint16(32, n * 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, L * n * 2, true);
+  let o = 44;
+  for (let i = 0; i < L; i++) for (let c = 0; c < n; c++) {
+    let x = clean[c][i] * s + orig[c][i] * (1 - s);
+    x = x > 1 ? 1 : x < -1 ? -1 : x;
+    v.setInt16(o, x < 0 ? x * 32768 : x * 32767, true); o += 2;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ab], { type: 'audio/wav' }));
+  a.download = baseName + '-clean.wav'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+};
+
+// ---------- input ----------
+const drop = $('drop');
+$('file').onchange = (e) => { const f = e.target.files[0]; if (f) handle(f); e.target.value = ''; };
+['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', (e) => { const f = e.dataTransfer.files[0]; if (f) handle(f); });
+$('sample').onclick = async () => {
+  try { say('Loading the sample…'); const r = await fetch('/assets/tools/noise-sample.m4a'); const b = await r.blob(); handle(new File([b], 'noisy-sample.m4a', { type: 'audio/mp4' }), 'Sample: voice with fan, hiss and generator hum'); }
+  catch { say('Could not load the sample.', true); }
+};
+getWorker(); // start loading the model while the visitor picks a file
+})();
+</script>
+</body>
+</html>

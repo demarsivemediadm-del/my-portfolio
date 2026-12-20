@@ -11,3 +11,5 @@
   Cache-Control: public, max-age=31536000, immutable
 /assets/models/*
   Cache-Control: public, max-age=2592000
+/assets/rnnoise/*
+  Cache-Control: public, max-age=31536000, immutable
