@@ -72,10 +72,14 @@ input[type=range]{width:100%;height:44px;margin:0;background:transparent;accent-
 .nz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0;padding:0;list-style:none}
 .nz-grid li{padding:20px;border-radius:20px;background:#0E0E12;border:1px solid rgba(255,255,255,.09);color:#D8D8DE}
 .nz-grid b{display:block;color:#fff;margin-bottom:4px}
+.nz-long{margin:-4px 0 12px;padding:12px 16px;border-radius:14px;background:rgba(195,177,255,.1);color:#E4DDFF;font-size:15px}
+.nz-long .nz-link{font-size:15px;min-height:36px;padding:0}
+.nz-dlw{display:flex;flex-wrap:wrap;gap:10px}
+.nz-dlw [hidden]{display:none}
 .nz-more{display:flex;flex-wrap:wrap;gap:12px}
 footer{padding:56px 20px 64px;text-align:center;color:#A9A9B2;font-size:15px}
 footer a{color:#D6D6DA}
-@media (max-width:720px){.g-nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(17,17,19,.95);gap:0 16px;padding:2px 18px}.g-nav .g-opt{display:none}.nz-ctl{grid-template-columns:1fr}.nz-ctl .nz-btn{width:100%}.nz-time{margin-left:0;width:100%}.nz-wave canvas{height:120px}}
+@media (max-width:720px){.g-nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(17,17,19,.95);gap:0 16px;padding:2px 18px}.g-nav .g-opt{display:none}.nz-ctl{grid-template-columns:1fr}.nz-ctl .nz-btn,.nz-dlw{width:100%}.nz-time{margin-left:0;width:100%}.nz-wave canvas{height:120px}}
 @media (prefers-reduced-motion:reduce){.nz-drop,.nz-prog i{transition:none}}
 </style>
 </head>
@@ -109,6 +113,7 @@ footer a{color:#D6D6DA}
 
 <div class="nz-work" id="work">
 <p class="nz-file" id="fname"></p>
+<div class="nz-long" id="long" hidden><span id="longtxt"></span> <button class="nz-link" id="other" type="button">Preview another part</button></div>
 <div class="nz-wave" id="wave" role="slider" tabindex="0" aria-label="Playback position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
 <canvas id="cv"></canvas><span class="nz-head2" id="ph"></span>
 </div>
@@ -125,7 +130,7 @@ footer a{color:#D6D6DA}
 <label><span class="nz-lab">Strength <output id="sv">90%</output></span>
 <input type="range" id="strength" min="0" max="100" value="90">
 <span class="nz-hint">Lower it if the voice sounds thin or robotic. It mixes some of the original back in.</span></label>
-<button class="nz-btn" id="dl" type="button">Download clean audio</button>
+<div class="nz-dlw"><button class="nz-btn" id="dl" type="button">Download clean audio</button><button class="nz-btn alt" id="cancel" type="button" hidden>Cancel</button></div>
 </div>
 <p class="nz-note" id="vnote" hidden>This gives you the clean audio as a .wav file. In your editor, put it under your video and mute the clip's original sound. They line up exactly.</p>
 </div>
@@ -155,85 +160,138 @@ footer a{color:#D6D6DA}
 const $ = (id) => document.getElementById(id);
 const SR = 48000;
 const isPhone = matchMedia('(max-width:720px)').matches || /Android|iPhone|iPad/i.test(navigator.userAgent);
-const MAX_MIN = isPhone ? 8 : 20;
-const MAX_MB = isPhone ? 250 : 900;
+const MAX_MIN = isPhone ? 30 : 180;       // longest recording we accept
+const LONG_AT = (isPhone ? 10 : 20) * 60; // above this, preview a part and clean the full file in pieces
+const MAX_MB = isPhone ? 400 : 1900;
+const PREVIEW = 30, CHUNK = SR * 30;
 const st = $('status'), prog = $('prog'), bar = $('bar');
 let ctx = null, orig = null, clean = null, srcs = null, gO = null, gC = null;
 let playing = false, startAt = 0, offset = 0, mode = 'clean', raf = 0, baseName = 'audio', busy = false;
-let worker = null, jobId = 0;
+let worker = null, jobId = 0, pending = new Map();
+let dec = null, nIn = 1, dual = false, longMode = false, exStart = 0, cancelled = false;
 
 const say = (t, err) => { st.textContent = t; st.classList.toggle('err', !!err); };
-const fmt = (s) => { s = Math.max(0, s); const m = Math.floor(s / 60); return m + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
+const fmt = (s) => { s = Math.max(0, s); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(Math.floor(s % 60)).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + x : m + ':' + x; };
 const strength = () => $('strength').value / 100;
 const audioCtx = () => (ctx ||= new (window.AudioContext || window.webkitAudioContext)());
 
+// ---------- worker ----------
 function getWorker() {
-  if (!worker) worker = new Worker('/assets/noise-worker.js', { type: 'module' });
+  if (!worker) {
+    worker = new Worker('/assets/noise-worker.js', { type: 'module' });
+    worker.onmessage = (e) => {
+      const d = e.data, p = pending.get(d.id); if (!p) return;
+      if (d.progress != null && !d.channels) { p.onProgress && p.onProgress(d.progress); return; }
+      pending.delete(d.id);
+      d.error ? p.reject(new Error(d.error)) : p.resolve(d);
+    };
+    worker.onerror = (e) => { pending.forEach((p) => p.reject(new Error(e.message || 'worker failed'))); pending.clear(); };
+  }
   return worker;
 }
-function denoise(channels) {
+function ask(msg, transfer, onProgress) {
   return new Promise((resolve, reject) => {
-    const id = ++jobId, w = getWorker();
-    w.onmessage = (e) => {
-      const d = e.data; if (d.id !== id) return;
-      if (d.error) reject(new Error(d.error));
-      else if (d.channels) resolve(d.channels);
-      else if (d.progress != null) { bar.style.width = Math.round(d.progress * 100) + '%'; say('Cleaning… ' + Math.round(d.progress * 100) + '%'); }
-    };
-    w.onerror = (e) => reject(new Error(e.message || 'worker failed'));
-    w.postMessage({ id, channels }, channels.map((c) => c.buffer));
+    const id = ++jobId; pending.set(id, { resolve, reject, onProgress });
+    getWorker().postMessage({ ...msg, id }, transfer || []);
   });
+}
+function killWorker() { if (worker) { worker.terminate(); worker = null; } pending.forEach((p) => p.reject(new Error('cancelled'))); pending.clear(); }
+
+// ---------- reading ----------
+const total = () => Math.ceil(dec.duration * SR);
+// samples [s0, s0+n) at 48 kHz, nIn channels
+async function extract(s0, n) {
+  n = Math.min(n, total() - s0);
+  if (dec.sampleRate === SR) {
+    return Array.from({ length: nIn }, (_, c) => dec.getChannelData(c).slice(s0, s0 + n));
+  }
+  const pad = Math.round(SR * 0.05), lead = Math.min(pad, s0);
+  const oc = new OfflineAudioContext(nIn, n + lead + pad, SR);
+  const src = oc.createBufferSource(); src.buffer = dec; src.connect(oc.destination);
+  src.start(0, (s0 - lead) / SR);
+  const r = await oc.startRendering();
+  return Array.from({ length: nIn }, (_, c) => r.getChannelData(c).slice(lead, lead + n));
 }
 
 async function handle(file, name) {
   if (busy) return;
-  if (file.size > MAX_MB * 1048576) { say(`That file is too big (${Math.round(file.size / 1048576)} MB). Try one under ${MAX_MB} MB, or cut it shorter first.`, true); return; }
-  busy = true; stop(); $('work').classList.remove('on');
+  if (file.size > MAX_MB * 1048576) { say(`That file is too big (${Math.round(file.size / 1048576)} MB). Try one under ${MAX_MB} MB${isPhone ? ' on a phone, or use a laptop' : ''}.`, true); return; }
+  busy = true; stop(); $('work').classList.remove('on'); dec = null; orig = clean = null; bufO = bufC = null;
   baseName = (file.name || 'audio').replace(/\.[^.]+$/, '') || 'audio';
   const isVideo = /^video\//.test(file.type) || /\.(mp4|mov|webm|mkv)$/i.test(file.name || '');
   try {
-    say('Reading the sound…'); prog.classList.add('on'); bar.style.width = '0%';
-    const buf = await file.arrayBuffer();
-    const ac = audioCtx();
-    let decoded;
-    try { decoded = await ac.decodeAudioData(buf); }
+    say('Reading the sound…' + (file.size > 200 * 1048576 ? ' Big file, this can take a minute.' : '')); prog.classList.add('on'); bar.style.width = '0%';
+    let buf;
+    try { buf = await file.arrayBuffer(); } catch { throw new Error('This file is too big for your browser to open. Try a shorter clip or use a laptop.'); }
+    try { dec = await audioCtx().decodeAudioData(buf); }
     catch { throw new Error(isVideo ? 'Could not read the sound in this video. Try exporting it as MP4 or saving the audio first.' : 'Could not read this file. Try MP3, WAV or M4A.'); }
-    if (decoded.duration > MAX_MIN * 60) throw new Error(`That recording is ${Math.round(decoded.duration / 60)} minutes long. This test handles up to ${MAX_MIN} minutes${isPhone ? ' on a phone' : ''}. Cut it shorter and try again.`);
-    // resample to 48 kHz, max 2 channels
-    const ch = Math.min(2, decoded.numberOfChannels);
-    const len = Math.ceil(decoded.duration * SR);
-    const off = new OfflineAudioContext(ch, len, SR);
-    const s = off.createBufferSource(); s.buffer = decoded; s.connect(off.destination); s.start();
-    const res = await off.startRendering();
-    let chans = []; for (let c = 0; c < ch; c++) chans.push(res.getChannelData(c).slice());
-    // phone recordings are often the same sound on both sides: clean once
-    let dual = false;
-    if (ch === 2) {
-      const a = chans[0], b = chans[1]; let d = 0, e = 0;
-      for (let i = 0; i < a.length; i += 7) { const x = a[i] - b[i]; d += x * x; e += a[i] * a[i]; }
+    buf = null;
+    if (dec.duration > MAX_MIN * 60) throw new Error(`That recording is ${Math.round(dec.duration / 60)} minutes long. The tool handles up to ${MAX_MIN} minutes${isPhone ? ' on a phone. Try it on a laptop' : '. Cut it into parts'} and try again.`);
+    // same sound on both sides (most phone and camera recordings): clean once, save as mono
+    dual = false;
+    if (dec.numberOfChannels >= 2) {
+      const a = dec.getChannelData(0), b = dec.getChannelData(1); let d = 0, e = 0;
+      for (let i = 0; i < a.length; i += 13) { const x = a[i] - b[i]; d += x * x; e += a[i] * a[i]; }
       dual = d < e * 0.001;
-      if (dual) chans = [chans[0]];
     }
-    orig = chans.map((c) => c.slice());
-    if (dual) orig.push(orig[0]);
-    say('Cleaning… 0%');
-    const t0 = performance.now();
-    let out = await denoise(chans);
-    if (dual) out = [out[0], out[0]];
-    clean = out;
-    bar.style.width = '100%';
-    const secs = ((performance.now() - t0) / 1000).toFixed(1);
-    say(`Done in ${secs} s. Press play and switch between Original and Clean.`);
+    nIn = dual ? 1 : Math.min(2, dec.numberOfChannels);
+    longMode = dec.duration > LONG_AT;
     $('fname').textContent = name || file.name || 'Your recording';
     $('vnote').hidden = !isVideo;
-    $('work').classList.add('on');
-    draw(); setTime();
+    if (longMode) {
+      exStart = Math.floor(total() * 0.25);
+      await preview();
+    } else {
+      exStart = 0;
+      await preview(total());
+    }
   } catch (err) {
     say(err.message || 'Something went wrong. Try another file.', true);
   } finally {
     busy = false; setTimeout(() => prog.classList.remove('on'), 600);
   }
 }
+
+async function preview(n) {
+  stop(); offset = 0;
+  n = n || PREVIEW * SR;
+  if (exStart + n > total()) exStart = Math.max(0, total() - n);
+  const chans = await extract(exStart, n);
+  orig = chans.map((c) => c.slice());
+  say(longMode ? 'Cleaning a preview…' : 'Cleaning… 0%');
+  const t0 = performance.now();
+  const r = await ask({ type: 'whole', channels: chans }, chans.map((c) => c.buffer), (p) => {
+    bar.style.width = Math.round(p * 100) + '%'; if (!longMode) say('Cleaning… ' + Math.round(p * 100) + '%');
+  });
+  clean = r.channels; bufO = bufC = null;
+  bar.style.width = '100%';
+  const secs = ((performance.now() - t0) / 1000).toFixed(1);
+  $('long').hidden = !longMode;
+  if (longMode) {
+    $('longtxt').textContent = `Long recording (${fmt(dec.duration)}). You're hearing 30 seconds from ${fmt(exStart / SR)}. Set the strength here, then clean the whole thing.`;
+    $('dl').textContent = `Clean full recording (${Math.round(dec.duration / 60)} min)`;
+    say('Preview ready. Press play and switch between Original and Clean.');
+  } else {
+    $('dl').textContent = 'Download clean audio';
+    say(`Done in ${secs} s. Press play and switch between Original and Clean.`);
+  }
+  $('work').classList.add('on');
+  draw(); setTime();
+}
+
+$('other').onclick = async () => {
+  if (busy || !dec) return;
+  busy = true;
+  try {
+    const span = Math.max(1, total() - PREVIEW * SR);
+    let next = Math.floor(Math.random() * span);
+    if (Math.abs(next - exStart) < PREVIEW * SR) next = (exStart + span / 2) % span;
+    exStart = Math.floor(next);
+    prog.classList.add('on'); bar.style.width = '0%';
+    await preview();
+  } catch (e) { say(e.message, true); }
+  finally { busy = false; setTimeout(() => prog.classList.remove('on'), 600); }
+};
 
 // ---------- waveform ----------
 function draw() {
@@ -270,8 +328,9 @@ function gains() {
   gC.gain.setTargetAtTime(mode === 'clean' ? s : 0, t, 0.015);
 }
 function play() {
+  if (!orig) return;
   const ac = audioCtx(); if (ac.state === 'suspended') ac.resume();
-  if (!bufO || bufO.length !== orig[0].length) { bufO = toBuffer(orig); bufC = toBuffer(clean); }
+  if (!bufO) { bufO = toBuffer(orig); bufC = toBuffer(clean); }
   if (offset >= dur() - 0.05) offset = 0;
   gO = ac.createGain(); gC = ac.createGain(); gO.connect(ac.destination); gC.connect(ac.destination);
   const s = strength();
@@ -289,8 +348,8 @@ function stop() {
   $('pp').innerHTML = '&#9654;'; $('pp').setAttribute('aria-label', 'Play');
 }
 function setTime() {
-  const p = pos(), d = dur();
-  $('time').textContent = fmt(p) + ' / ' + fmt(d);
+  const p = pos(), d = dur(), b = longMode ? exStart / SR : 0;
+  $('time').textContent = fmt(b + p) + ' / ' + fmt(longMode ? dec.duration : d);
   $('ph').style.left = (d ? (p / d) * 100 : 0) + '%';
   $('wave').setAttribute('aria-valuenow', d ? Math.round((p / d) * 100) : 0);
 }
@@ -311,26 +370,66 @@ $('wave').addEventListener('keydown', (e) => {
   if (e.key === ' ') { playing ? stop() : play(); e.preventDefault(); }
 });
 
-// ---------- download ----------
-$('dl').onclick = () => {
-  if (!orig) return;
-  const s = strength(), n = orig.length, L = orig[0].length;
-  const ab = new ArrayBuffer(44 + L * n * 2), v = new DataView(ab);
+// ---------- saving ----------
+function wavHeader(n, L) {
+  const v = new DataView(new ArrayBuffer(44));
   const w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
   w(0, 'RIFF'); v.setUint32(4, 36 + L * n * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
   v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, n, true); v.setUint32(24, SR, true);
   v.setUint32(28, SR * n * 2, true); v.setUint16(32, n * 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, L * n * 2, true);
-  let o = 44;
+  return v.buffer;
+}
+function save(parts) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(parts, { type: 'audio/wav' }));
+  a.download = baseName + '-clean.wav'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+function saveShort() {
+  const s = strength(), n = orig.length, L = orig[0].length, pcm = new Int16Array(L * n);
   for (let i = 0; i < L; i++) for (let c = 0; c < n; c++) {
     let x = clean[c][i] * s + orig[c][i] * (1 - s);
     x = x > 1 ? 1 : x < -1 ? -1 : x;
-    v.setInt16(o, x < 0 ? x * 32768 : x * 32767, true); o += 2;
+    pcm[i * n + c] = x < 0 ? x * 32768 : x * 32767;
   }
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([ab], { type: 'audio/wav' }));
-  a.download = baseName + '-clean.wav'; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-};
+  save([wavHeader(n, L), pcm]);
+}
+async function cleanFull() {
+  stop(); busy = true; cancelled = false;
+  $('dl').disabled = true; $('other').disabled = true; $('cancel').hidden = false;
+  prog.classList.add('on'); bar.style.width = '0%';
+  let lock = null; try { lock = await navigator.wakeLock?.request('screen'); } catch {}
+  const L = total();
+  let out;
+  try {
+    try { out = new Int16Array(L * nIn); } catch { throw new Error('Not enough memory for a file this long. Try a laptop, or cut the recording into parts.'); }
+    await ask({ type: 'start', nch: nIn, strength: strength() });
+    let w = 0; const t0 = performance.now();
+    for (let s0 = 0; s0 < L; s0 += CHUNK) {
+      if (cancelled) throw new Error('cancelled');
+      const chans = await extract(s0, CHUNK);
+      const r = await ask({ type: 'chunk', channels: chans }, chans.map((c) => c.buffer));
+      out.set(r.pcm, w); w += r.pcm.length;
+      const done = Math.min(1, (s0 + CHUNK) / L), el = (performance.now() - t0) / 1000;
+      bar.style.width = Math.round(done * 100) + '%';
+      const left = done > 0.02 ? el / done - el : 0;
+      say(`Cleaning the full recording… ${Math.round(done * 100)}%` + (left ? ` · about ${left > 90 ? Math.round(left / 60) + ' min' : Math.round(left) + ' s'} left` : '') + '. Keep this tab open.');
+    }
+    const r = await ask({ type: 'end' });
+    out.set(r.pcm.subarray(0, out.length - w), w);
+    save([wavHeader(nIn, L), out]);
+    say(`Done. Your clean file is downloading (${Math.round((44 + out.byteLength) / 1048576)} MB WAV).`);
+  } catch (e) {
+    if (e.message === 'cancelled') { say('Stopped. Nothing was saved.'); killWorker(); }
+    else say(e.message || 'Something went wrong while cleaning.', true);
+  } finally {
+    out = null; busy = false; try { lock && lock.release(); } catch {}
+    $('dl').disabled = false; $('other').disabled = false; $('cancel').hidden = true;
+    setTimeout(() => prog.classList.remove('on'), 600);
+  }
+}
+$('dl').onclick = () => { if (!orig || busy) return; longMode ? cleanFull() : saveShort(); };
+$('cancel').onclick = () => { cancelled = true; killWorker(); };
 
 // ---------- input ----------
 const drop = $('drop');
