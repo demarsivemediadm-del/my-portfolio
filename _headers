@@ -13,3 +13,5 @@
   Cache-Control: public, max-age=2592000
 /assets/rnnoise/*
   Cache-Control: public, max-age=31536000, immutable
+/assets/df3/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -76,6 +76,8 @@ input[type=range]{width:100%;height:44px;margin:0;background:transparent;accent-
 .nz-long .nz-link{font-size:15px;min-height:36px;padding:0}
 .nz-dlw{display:flex;flex-wrap:wrap;gap:10px}
 .nz-dlw [hidden]{display:none}
+.nz-eng{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px}
+.nz-englab{font-weight:600}
 .nz-more{display:flex;flex-wrap:wrap;gap:12px}
 footer{padding:56px 20px 64px;text-align:center;color:#A9A9B2;font-size:15px}
 footer a{color:#D6D6DA}
@@ -126,6 +128,10 @@ footer a{color:#D6D6DA}
 </div>
 <span class="nz-time" id="time">0:00 / 0:00</span>
 </div>
+<div class="nz-eng"><span class="nz-englab">Cleaner</span><div class="nz-seg" role="group" aria-label="Cleaner">
+<button type="button" id="en-ai" aria-pressed="true">AI Clean</button>
+<button type="button" id="en-light" aria-pressed="false">Light</button>
+</div><span class="nz-hint" id="enhint">Strongest. Downloads a 13 MB AI model the first time.</span></div>
 <div class="nz-ctl">
 <label><span class="nz-lab">Strength <output id="sv">90%</output></span>
 <input type="range" id="strength" min="0" max="100" value="90">
@@ -153,7 +159,7 @@ footer a{color:#D6D6DA}
 <div class="nz-more"><a class="nz-btn alt" href="/color-match">Colour Match</a><a class="nz-btn alt" href="/upscale">Sharpen &amp; Upscale</a><a class="nz-btn alt" href="/looks">Demarsive Looks</a></div>
 </section>
 </main>
-<footer>© Demarsive Media · Accra · <a href="/">demarsivemedia.com</a> · Noise model: RNNoise (BSD licence)</footer>
+<footer>© Demarsive Media · Accra · <a href="/">demarsivemedia.com</a> · Noise models: DeepFilterNet3 (MIT / Apache 2.0) and RNNoise (BSD)</footer>
 
 <script>
 (() => {
@@ -168,6 +174,7 @@ const st = $('status'), prog = $('prog'), bar = $('bar');
 let ctx = null, orig = null, clean = null, srcs = null, gO = null, gC = null;
 let playing = false, startAt = 0, offset = 0, mode = 'clean', raf = 0, baseName = 'audio', busy = false;
 let worker = null, jobId = 0, pending = new Map();
+let engine = 'ai', gainC = 1, loaded = {};
 let dec = null, nIn = 1, dual = false, longMode = false, exStart = 0, cancelled = false;
 
 const say = (t, err) => { st.textContent = t; st.classList.toggle('err', !!err); };
@@ -236,6 +243,7 @@ async function handle(file, name) {
     }
     nIn = dual ? 1 : Math.min(2, dec.numberOfChannels);
     longMode = dec.duration > LONG_AT;
+    await ensureEngine();
     $('fname').textContent = name || file.name || 'Your recording';
     $('vnote').hidden = !isVideo;
     if (longMode) {
@@ -252,6 +260,25 @@ async function handle(file, name) {
   }
 }
 
+async function ensureEngine() {
+  if (loaded[engine]) return;
+  say(engine === 'ai' ? 'Getting the AI model ready (13 MB, first time only)…' : 'Getting ready…');
+  await ask({ type: 'load', engine });
+  loaded[engine] = true;
+}
+function levelMatch(o, c) {
+  // DeepFilterNet can come out quieter: bring the voice back to the original loudness
+  const W = 960, ro = [], rc = [];
+  for (let i = 0; i + W <= o.length; i += W) {
+    let a = 0, b = 0; for (let j = i; j < i + W; j += 2) { a += o[j] * o[j]; b += c[j] * c[j]; }
+    ro.push(a); rc.push(b);
+  }
+  if (ro.length < 5) return 1;
+  ro.sort((x, y) => x - y); rc.sort((x, y) => x - y);
+  const q = (arr) => Math.sqrt(arr[Math.floor(arr.length * 0.9)]);
+  const g = q(ro) / Math.max(1e-6, q(rc));
+  return Math.max(1, Math.min(2, g * 0.92));
+}
 async function preview(n) {
   stop(); offset = 0;
   n = n || PREVIEW * SR;
@@ -260,10 +287,12 @@ async function preview(n) {
   orig = chans.map((c) => c.slice());
   say(longMode ? 'Cleaning a preview…' : 'Cleaning… 0%');
   const t0 = performance.now();
-  const r = await ask({ type: 'whole', channels: chans }, chans.map((c) => c.buffer), (p) => {
+  const r = await ask({ type: 'whole', engine, channels: chans }, chans.map((c) => c.buffer), (p) => {
     bar.style.width = Math.round(p * 100) + '%'; if (!longMode) say('Cleaning… ' + Math.round(p * 100) + '%');
   });
   clean = r.channels; bufO = bufC = null;
+  gainC = engine === 'ai' ? levelMatch(orig[0], clean[0]) : 1;
+  if (gainC !== 1) clean.forEach((c) => { for (let i = 0; i < c.length; i++) c[i] *= gainC; });
   bar.style.width = '100%';
   const secs = ((performance.now() - t0) / 1000).toFixed(1);
   $('long').hidden = !longMode;
@@ -279,6 +308,19 @@ async function preview(n) {
   draw(); setTime();
 }
 
+for (const [id, en] of [['en-ai', 'ai'], ['en-light', 'light']]) {
+  $(id).onclick = async () => {
+    if (busy || engine === en) return;
+    engine = en;
+    $('en-ai').setAttribute('aria-pressed', en === 'ai'); $('en-light').setAttribute('aria-pressed', en === 'light');
+    $('enhint').textContent = en === 'ai' ? 'Strongest. Downloads a 13 MB AI model the first time.' : 'Faster and lighter. Good for soft, steady hiss.';
+    if (!dec) return;
+    busy = true; prog.classList.add('on'); bar.style.width = '0%';
+    try { await ensureEngine(); await preview(longMode ? 0 : total()); }
+    catch (e) { say(e.message || 'Something went wrong.', true); }
+    finally { busy = false; setTimeout(() => prog.classList.remove('on'), 600); }
+  };
+}
 $('other').onclick = async () => {
   if (busy || !dec) return;
   busy = true;
@@ -403,7 +445,7 @@ async function cleanFull() {
   let out;
   try {
     try { out = new Int16Array(L * nIn); } catch { throw new Error('Not enough memory for a file this long. Try a laptop, or cut the recording into parts.'); }
-    await ask({ type: 'start', nch: nIn, strength: strength() });
+    await ask({ type: 'start', engine, nch: nIn, strength: strength(), gain: gainC });
     let w = 0; const t0 = performance.now();
     for (let s0 = 0; s0 < L; s0 += CHUNK) {
       if (cancelled) throw new Error('cancelled');
