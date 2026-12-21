@@ -185,7 +185,7 @@ const audioCtx = () => (ctx ||= new (window.AudioContext || window.webkitAudioCo
 // ---------- worker ----------
 function getWorker() {
   if (!worker) {
-    worker = new Worker('/assets/noise-worker.js', { type: 'module' });
+    worker = new Worker('/assets/noise-worker.js?v=094f2cf4', { type: 'module' });
     worker.onmessage = (e) => {
       const d = e.data, p = pending.get(d.id); if (!p) return;
       if (d.progress != null && !d.channels) { p.onProgress && p.onProgress(d.progress); return; }
